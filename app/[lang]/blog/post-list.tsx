@@ -1,9 +1,9 @@
 "use client";
 
-import { Link } from "@/lib/link";
+import { Link } from "@/lib/ui/link";
 import { useEffect, useState } from "react";
-import { dateTr, kw, T, type Tr } from "@/lib/t";
-import { useL } from "@/lib/use-lang";
+import { dateTr, kw, T, type Tr } from "@/lib/i18n/t";
+import { useL } from "@/lib/i18n/use-lang";
 
 type L = { title: string; summary: string; view: string; minutes: number; tags: string[] };
 export type Post = { slug: string; date: string; tags: string[]; keyword?: string; view?: string; t: Record<"ko" | "en" | "zh", L> };

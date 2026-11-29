@@ -1,5 +1,5 @@
 import { Plate } from "@/lib/iso/react/draw";
-import type { Lang } from "@/lib/t";
+import type { Lang } from "@/lib/i18n/t";
 import { SemArt } from "./art";
 import { COLS, ROWS } from "./view";
 import "@/lib/iso/iso.css";

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, createElement, useContext, type ReactNode } from "react";
-import type { Lang, Tr } from "@/lib/t";
+import type { Lang, Tr } from "@/lib/i18n/t";
 
 // The page's language comes from its address (/…, /en/…, /zh/…); the root layout provides it here.
 const LangContext = createContext<Lang>("ko");

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
-import { Link } from "@/lib/link";
-import { Header } from "@/lib/header";
-import { site } from "@/lib/site";
-import { PageIn } from "@/lib/page-in";
-import { Toaster } from "@/lib/toast";
+import { Link } from "@/lib/ui/link";
+import { Header } from "@/lib/ui/header";
+import { site } from "@/lib/data/site";
+import { PageIn } from "@/lib/ui/page-in";
+import { Toaster } from "@/lib/ui/toast";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"; // body font, served from this site (no outside CDN)
 import "../globals.css";
 import { asLang } from "@/lib/meta";
-import { LANG_TAG, LANGS, type Tr } from "@/lib/t";
-import { LangProvider } from "@/lib/use-lang";
+import { LANG_TAG, LANGS, type Tr } from "@/lib/i18n/t";
+import { LangProvider } from "@/lib/i18n/use-lang";
 
 // Display face for the name; body text is Pretendard (loaded below), the same pairing dotorian uses.
 const display = Space_Grotesk({ subsets: ["latin"], weight: ["600"], variable: "--font-display" });
@@ -31,8 +31,8 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html lang={LANG_TAG[lang]} data-lang={lang} data-theme="light" className={display.variable} suppressHydrationWarning>
       <head>
-        {/* Apply saved night mode before first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}` }} />
+        {/* Apply saved night mode before first paint. ?pdf marks the address the resume PDF is printed from (resume/page.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}if(/[?&]pdf\\b/.test(location.search))document.documentElement.dataset.pdf=""` }} />
       </head>
       <body>
         <LangProvider lang={lang}>

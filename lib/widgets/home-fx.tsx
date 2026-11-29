@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { T } from "@/lib/t";
+import { T } from "@/lib/i18n/t";
 
 // A second press within this window bonds a die onto the logo. It is longer than a usual double click
 // so that someone who reads the "once more" guide after the first press still has time to press again.

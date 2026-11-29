@@ -737,12 +737,7 @@ body:has(.top[data-hidden="true"]) .pj-nav[data-stuck="true"] { transform: trans
 .about .prose h2 + h3:has(+ h4) { margin-top: 20px; }
 @media (max-width: 719px) { .about .prose h2 + .ab-group > h3:first-child { margin-top: 20px; } }
 
-/* 모든 것을 기록하기: a top-bound spiral notepad to the right of the item. Once it reaches the middle of the screen
-   (lib/about-fx.tsx sets data-open) it keeps going: four lines are written, the page flips up over the spiral, and the next
-   blank page is written on again. The flipping sheet jumps back while it is folded away, so the loop has no seam.
-   With reduced motion it is one written page. */
-/* Items with a small drawing (notepad, runner): on wide screens it sits to the right of the text; on phones, under it.
-   lib/about-fx.tsx sets data-open on each drawing once it reaches the middle of the screen, which starts its motion. */
+/* Items with a small drawing (notepad, tries): on wide screens it sits to the right of the text; on phones, under it. */
 .ab-pic-item { position: relative; }
 .ab-pic { display: block; width: 96px; height: auto; overflow: visible; }
 @media (min-width: 720px) {
@@ -750,158 +745,32 @@ body:has(.top[data-hidden="true"]) .pj-nav[data-stuck="true"] { transform: trans
   .ab-pic { position: absolute; right: 8px; top: 22px; }
 }
 @media (max-width: 719px) { .ab-pic { width: 84px; margin: 0 0 18px; } }
-/* 모든 것을 기록하기: a yellow legal pad. On a 5.6 s loop the written page flips up over the binding in one quick swing
-   (no fade), the blank page under it shows, and four lines are written on it; then it flips again. The flipping sheet is
-   swapped for a blank one while it is out of sight, so the loop has no seam. Reduced motion: one written page. */
-.ab-note { --np-paper: #f6f6f6; --np-rule: #c9c9c9; --np-margin: #8c8c8c; --np-bind: #3d3d3d; }
-:root[data-theme="dark"] .ab-note { --np-paper: #2b2b2b; --np-rule: #4d4d4d; --np-margin: #8c8c8c; --np-bind: #8c8c8c; }
-.ab-note .np-back { fill: var(--np-paper); stroke: var(--fg); stroke-width: 1; opacity: 0.55; }
-.ab-note .np-paper { fill: var(--np-paper); stroke: var(--fg); stroke-width: 1.2; }
-.ab-note .np-rules { stroke: var(--np-rule); stroke-width: 0.9; }
-.ab-note .np-margin { stroke: var(--np-margin); stroke-width: 0.8; }
-.ab-note .np-bind { fill: var(--np-bind); }
-.ab-note .np-ink { stroke: var(--fg); stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.ab-note .np-flip { transform-box: view-box; transform-origin: 46px 17px; }
-.ab-note :is(.np-flip, .np-ink) { animation-duration: 5.6s; animation-iteration-count: infinite; animation-play-state: paused; }
-.ab-note[data-open] :is(.np-flip, .np-ink) { animation-play-state: running; }
-.ab-note .np-flip { animation-name: np-flip; }
-.ab-note .np-1 { animation-name: np-w1; }
-.ab-note .np-2 { animation-name: np-w2; }
-.ab-note .np-3 { animation-name: np-w3; }
-.ab-note .np-4 { animation-name: np-w4; }
-/* Flip: down to edge-on (ease-in), then swings past the binding showing its back (ease-out), then is swapped out. */
-@keyframes np-flip {
-  0% { transform: scaleY(1); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
-  5% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
-  9.4% { transform: scaleY(-0.3); opacity: 1; }
-  9.5%, 9.9% { transform: scaleY(-0.3); opacity: 0; }
-  10%, 100% { transform: scaleY(1); opacity: 1; }
-}
-/* Ink is on the front only: it leaves when the sheet turns edge-on, comes back blank, and is written line by line. */
-@keyframes np-w1 { 0%, 4.9% { opacity: 1; stroke-dashoffset: 0; } 5%, 9.9% { opacity: 0; stroke-dashoffset: 1; } 10%, 12% { opacity: 1; stroke-dashoffset: 1; } 24%, 100% { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes np-w2 { 0%, 4.9% { opacity: 1; stroke-dashoffset: 0; } 5%, 9.9% { opacity: 0; stroke-dashoffset: 1; } 10%, 25% { opacity: 1; stroke-dashoffset: 1; } 34%, 100% { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes np-w3 { 0%, 4.9% { opacity: 1; stroke-dashoffset: 0; } 5%, 9.9% { opacity: 0; stroke-dashoffset: 1; } 10%, 35% { opacity: 1; stroke-dashoffset: 1; } 49%, 100% { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes np-w4 { 0%, 4.9% { opacity: 1; stroke-dashoffset: 0; } 5%, 9.9% { opacity: 0; stroke-dashoffset: 1; } 10%, 50% { opacity: 1; stroke-dashoffset: 1; } 57%, 100% { opacity: 1; stroke-dashoffset: 0; } }
-
-/* 먼저 해 보기: a runner on a 0.6 s stride (about 200 steps a minute). Thigh and shin are separate, so the knee folds:
-   the foot lands in front, passes under the hip, pushes off behind, then the heel kicks up and the knee drives forward.
-   The far leg and arm run half a stride behind. The body dips as each foot takes the weight and rises in the flight
-   between steps, twice per stride. The ground and speed lines stream past, so it reads as running forward. */
-.ab-run { overflow: hidden; } /* the ground dashes are longer than the box */
-.ab-run .rn-limb { stroke: var(--fg); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.ab-run .rn-b .rn-limb { opacity: 0.45; } /* far-side arm and leg */
-.ab-run .rn-head { fill: var(--fg); }
-.ab-run .rn-ground path { stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; }
-.ab-run .rn-speed path { stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; }
-.ab-run :is(.rn-leg, .rn-shin, .rn-arm, .rn-body) { transform-box: view-box; }
-.ab-run .rn-leg { transform-origin: 47px 41px; animation: rn-thigh 0.76s linear infinite; }
-.ab-run .rn-shin { transform-origin: 47px 53px; animation: rn-knee 0.76s linear infinite; }
-.ab-run .rn-arm { transform-origin: 50px 27px; animation: rn-arm 0.76s ease-in-out infinite; }
-.ab-run .rn-b, .ab-run .rn-b .rn-shin { animation-delay: -0.38s; }
-.ab-run .rn-body { animation: rn-bob 0.38s ease-in-out infinite; }
-.ab-run .rn-ground { animation: rn-ground 0.3s linear infinite; }
-.ab-run .rn-speed { animation: rn-speed 0.46s ease-out infinite; }
-/* A low block comes in at the ground's speed (60 units/s) and is jumped over in a parabola; then a projectile flies in fast at head
-   height (about 200 units/s); the runner dodges it by pulling back with a boxer's guard and counters with a straight
-   (see below). */
-.ab-run .rn-obs rect { fill: var(--card); stroke: var(--fg); stroke-width: 1.2; }
-/* The projectile: a ball with a tail that thins and fades behind it (a gradient in the markup, taking the accent as currentColor),
-   and two fine streaks beside the tail. */
-.ab-run .rn-high { color: var(--accent); }
-.ab-run .rn-high circle { fill: currentColor; }
-.ab-run .rn-tail { fill: url(#rn-tail); }
-.ab-run .rn-trail { stroke: currentColor; stroke-width: 1; stroke-linecap: round; fill: none; opacity: 0.4; }
-.ab-run .rn-low { animation: rn-low 4s linear infinite; }
-.ab-run .rn-high { animation: rn-high 4s linear infinite; }
-.ab-run :is(.rn-move, .rn-lower, .rn-upper) { transform-box: view-box; }
-/* Jumping is two-footed: the running legs are swapped for a feet-together crouch at take-off, a tuck in the air,
-   and the same crouch on landing. The swaps are instant (step-end), timed to the jump in rn-jump. */
-.ab-run .rn-far { opacity: 0.45; }
-.ab-run .rn-pose { opacity: 0; }
-.ab-run .rn-run-legs { animation: rn-run-legs 4s step-end infinite; }
-.ab-run .rn-stand2 { animation: rn-stand2 4s step-end infinite; }
-.ab-run .rn-tuck { animation: rn-tuck 4s step-end infinite; }
-@keyframes rn-run-legs { 0% { opacity: 1; } 19.5% { opacity: 0; } 37.5% { opacity: 1; } 69% { opacity: 0; } 89% { opacity: 1; } }
-@keyframes rn-low-legs { 0% { opacity: 0; } 69% { opacity: 1; } 89% { opacity: 0; } }
-@keyframes rn-stand2 { 0% { opacity: 0; } 19.5% { opacity: 1; } 22% { opacity: 0; } 34% { opacity: 1; } 37.5% { opacity: 0; } }
-@keyframes rn-tuck { 0% { opacity: 0; } 22% { opacity: 1; } 34% { opacity: 0; } }
-.ab-run .rn-move { animation: rn-jump 4s infinite; }
-.ab-run .rn-upper { transform-origin: 47px 41px; animation: rn-lean 4s ease-in-out infinite; }
-.ab-run .rn-neck { transform-box: view-box; transform-origin: 51px 25px; animation: rn-neck 4s ease-in-out infinite; }
-/* During the dodge the running legs are swapped for a lower, bent-knee stride (hips 4 units down); the upper body follows
-   the hips down. */
-.ab-run :is(.rn-leg2, .rn-shin2) { transform-box: view-box; }
-.ab-run .rn-low-legs { opacity: 0; animation: rn-low-legs 4s step-end infinite; }
-.ab-run .rn-leg2 { transform-origin: 47px 45px; animation: rn-thigh-low 0.76s linear infinite; }
-.ab-run .rn-shin2 { transform-origin: 47px 57px; animation: rn-knee-low 0.76s linear infinite; }
-.ab-run .rn-leg2.rn-b, .ab-run .rn-leg2.rn-b .rn-shin2 { animation-delay: -0.38s; }
-.ab-run :is(.rn-leg, .rn-shin, .rn-arm, .rn-body, .rn-ground, .rn-speed, .rn-low, .rn-high, .rn-move, .rn-lower, .rn-upper, .rn-run-legs, .rn-stand2, .rn-tuck, .rn-neck, .rn-low-legs, .rn-leg2, .rn-shin2, .rn-swing, .rn-guard-n, .rn-guard-f, .rn-punch) { animation-play-state: paused; }
-.ab-run[data-open] :is(.rn-leg, .rn-shin, .rn-arm, .rn-body, .rn-ground, .rn-speed, .rn-low, .rn-high, .rn-move, .rn-lower, .rn-upper, .rn-run-legs, .rn-stand2, .rn-tuck, .rn-neck, .rn-low-legs, .rn-leg2, .rn-shin2, .rn-swing, .rn-guard-n, .rn-guard-f, .rn-punch) { animation-play-state: running; }
-@keyframes rn-low { 0% { transform: translateX(0); } 55%, 100% { transform: translateX(-132px); } }
-@keyframes rn-high { 0%, 68% { transform: translateX(0); } 86%, 100% { transform: translateX(-150px); } }
-/* The jump is a parabola: the ground passes at a constant speed, and the height follows a quadratic in time. The two curves
-   below are the exact cubic forms of a quadratic ease-out (rising) and ease-in (falling), so there is no flat top and the
-   apex (28.4%) is when the block is right under the feet. The apex is 14 units above the crouch and each half takes 0.3 s,
-   about real gravity at this scale (a 50-unit body), so the hop reads as a hop and not a float. A short crouch comes before
-   take-off and after landing, and the legs tuck only once the feet have left the ground. */
-@keyframes rn-jump {
-  0%, 19.5% { transform: none; animation-timing-function: ease-out; }
-  21% { transform: translateY(2px); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
-  28.4% { transform: translateY(-12px); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
-  35.8% { transform: translateY(2px); animation-timing-function: ease-out; }
-  37.5%, 100% { transform: none; }
-}
-/* Dodge and counter, boxer style: as the ball comes in the hands snap up to the chin and the knees bend (the low legs and a
-   4-unit drop). The upper body pulls back 60 degrees from the hips, chin tucked, so the head drops under the ball's line
-   (the ball flies at upright head height). Once the tail has passed the head (about 82%), the body snaps forward and the
-   near hand throws a straight, then the guard comes down and the stride picks up again. */
-@keyframes rn-lean {
-  0%, 68.9% { transform: none; }
-  69%, 70% { transform: translateY(4px); animation-timing-function: ease-out; }
-  73.5%, 81.5% { transform: translateY(4px) rotate(-60deg); animation-timing-function: ease-in-out; }
-  83.5%, 85.5% { transform: translateY(4px) rotate(8deg); animation-timing-function: ease-in-out; }
-  88%, 88.9% { transform: translateY(4px); }
-  89%, 100% { transform: none; }
-}
-@keyframes rn-neck { 0%, 70% { transform: none; animation-timing-function: ease-out; } 73.5%, 81.5% { transform: rotate(20deg); animation-timing-function: ease-in-out; } 83.5%, 100% { transform: none; } }
-.ab-run :is(.rn-guard-n, .rn-guard-f, .rn-punch) { opacity: 0; }
-.ab-run .rn-swing { animation: rn-swing 4s step-end infinite; }
-.ab-run .rn-guard-n { animation: rn-guard-n 4s step-end infinite; }
-.ab-run .rn-guard-f { animation: rn-guard-f 4s step-end infinite; }
-.ab-run .rn-punch { animation: rn-punch 4s step-end infinite; }
-@keyframes rn-swing { 0% { opacity: 1; } 66% { opacity: 0; } 89% { opacity: 1; } }
-@keyframes rn-guard-n { 0% { opacity: 0; } 66% { opacity: 1; } 83% { opacity: 0; } 85.5% { opacity: 1; } 89% { opacity: 0; } }
-@keyframes rn-guard-f { 0% { opacity: 0; } 66% { opacity: 0.45; } 89% { opacity: 0; } }
-@keyframes rn-punch { 0% { opacity: 0; } 83% { opacity: 1; } 85.5% { opacity: 0; } }
-@keyframes rn-thigh-low { 0% { transform: rotate(-45deg); } 25% { transform: rotate(-20deg); } 50% { transform: rotate(15deg); } 65% { transform: rotate(0deg); } 85% { transform: rotate(-60deg); } 100% { transform: rotate(-45deg); } }
-@keyframes rn-knee-low { 0% { transform: rotate(50deg); } 25% { transform: rotate(60deg); } 50% { transform: rotate(55deg); } 65% { transform: rotate(110deg); } 85% { transform: rotate(95deg); } 100% { transform: rotate(50deg); } }
-@keyframes rn-thigh { 0% { transform: rotate(-28deg); } 25% { transform: rotate(0deg); } 50% { transform: rotate(32deg); } 65% { transform: rotate(14deg); } 85% { transform: rotate(-38deg); } 100% { transform: rotate(-28deg); } }
-@keyframes rn-knee { 0% { transform: rotate(8deg); } 25% { transform: rotate(14deg); } 50% { transform: rotate(18deg); } 65% { transform: rotate(100deg); } 85% { transform: rotate(70deg); } 100% { transform: rotate(8deg); } }
-@keyframes rn-arm { 0%, 100% { transform: rotate(38deg); } 50% { transform: rotate(-42deg); } }
-@keyframes rn-bob { 0%, 100% { transform: translateY(-1.6px); } 50% { transform: translateY(1.2px); } }
-@keyframes rn-ground { from { transform: translateX(0); } to { transform: translateX(-18px); } }
-@keyframes rn-speed { from { transform: translateX(6px); opacity: 0; } 40% { opacity: 1; } to { transform: translateX(-8px); opacity: 0; } }
-
-/* 판단의 과정: evidence → decision → result, and a dashed loop back from the result to the evidence. */
 .about .prose .ab-fig { margin: -6px 0 22px; }
 .ab-loop { display: block; width: 100%; max-width: 420px; height: auto; }
-.ab-loop .ab-box rect { fill: var(--bg); stroke: var(--fg); stroke-width: 1.2; }
-.ab-loop text { font-size: 13px; fill: var(--fg); text-anchor: middle; font-weight: 600; }
-.ab-loop .ab-flow path { stroke: var(--muted); stroke-width: 1.2; fill: none; }
-.ab-loop .ab-back { stroke: var(--fg); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
-.ab-loop marker path { fill: var(--fg); }
+/* The three 일할 때 drawings (notepad, decision loop, tries) are plain line art in the text colour with one accent line each.
+   lib/widgets/about-fx.tsx sets data-open once a drawing reaches the middle of the screen; then each line draws itself once
+   (.dr: stroke-dashoffset over pathLength=1), arrowheads and labels fade in after it (.fd), and the drawing stays finished.
+   --d in the markup is each piece's start. The dashed loop-back line is drawn through a mask, since its own dashes are taken.
+   Reduced motion: the finished drawing. */
+:is(.ab-pic, .ab-loop) { fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+:is(.ab-pic, .ab-loop) .ac { stroke: var(--accent); }
+.ab-loop text { font-size: 13px; fill: var(--fg); stroke: none; text-anchor: middle; font-weight: 600; }
+.ab-loop .ab-back { stroke-dasharray: 4 3; }
 .ab-loop .ab-back-t { font-size: 12px; font-weight: 400; fill: var(--muted); }
-/* A red dot runs the loop without end, at one speed along all four sides (the percentages are the corners' share of the
-   518-unit perimeter); each box thickens while the dot is inside it. */
-.ab-loop .ab-dot { fill: var(--accent); animation: ab-dot 4.8s linear infinite; }
-@keyframes ab-dot { 0%, 100% { transform: translate(52px, 27px); } 41.7% { transform: translate(268px, 27px); } 50% { transform: translate(268px, 70px); } 91.7% { transform: translate(52px, 70px); } }
-.ab-loop .ab-box rect { animation: 4.8s linear infinite; }
-.ab-loop .ab-box rect:nth-of-type(1) { animation-name: ab-step-1; }
-.ab-loop .ab-box rect:nth-of-type(2) { animation-name: ab-step-2; }
-.ab-loop .ab-box rect:nth-of-type(3) { animation-name: ab-step-3; }
-@keyframes ab-step-1 { 0%, 8% { stroke-width: 2.4; } 10%, 95% { stroke-width: 1.2; } 97%, 100% { stroke-width: 2.4; } }
-@keyframes ab-step-2 { 0%, 12% { stroke-width: 1.2; } 14%, 28% { stroke-width: 2.4; } 30%, 100% { stroke-width: 1.2; } }
-@keyframes ab-step-3 { 0%, 33% { stroke-width: 1.2; } 35%, 44% { stroke-width: 2.4; } 46%, 100% { stroke-width: 1.2; } }
+:is(.ab-pic, .ab-loop) .dr { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ab-draw 0.4s ease-out var(--d, 0s) forwards paused; }
+:is(.ab-pic, .ab-loop) .fd { opacity: 0; animation: ab-fade 0.25s ease-out var(--d, 0s) forwards paused; }
+:is(.ab-pic, .ab-loop)[data-open] :is(.dr, .fd) { animation-play-state: running; }
+/* 먼저 해 보기: a response that overshoots a target level (dashed), swings back and settles on it, like a loop tuned
+   by trying. The curve is drawn at an even pace so it reads as time passing. */
+.ab-run :is(.ab-axis, .ab-goal) { stroke: var(--muted); }
+.ab-run .ab-goal { stroke-dasharray: 3 3; }
+.ab-run .ab-osc { animation: ab-draw 1.6s linear var(--d) forwards paused; }
+@keyframes ab-draw { to { stroke-dashoffset: 0; } }
+@keyframes ab-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ab-pic, .ab-loop) .dr { animation: none; stroke-dashoffset: 0; }
+  :is(.ab-pic, .ab-loop) .fd { animation: none; opacity: 1; }
+}
 
 /* Values: on wide screens the group label (사람으로서 / 일할 때) sits in a narrow left column and stays in view
    while its items scroll past; on phones it stacks above them as before. The label spans every row of its group. */
@@ -969,7 +838,48 @@ body:has(.top[data-hidden="true"]) .pj-nav[data-stuck="true"] { transform: trans
 @media (max-width: 560px) { .cv-sec li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 /* Print (resume PDF): page content only, light ink, rows never split across pages. */
+/* /zh/resume?pdf (what `npm run resume:pdf` prints): static faces instead of system ones, on screen too so they load
+   before printing. See resume/page.tsx. Plain visitors never fetch them. */
+html[data-pdf] .cv-zh, html[data-pdf] .cv-zh h1.page { font-family: var(--font-print), "Noto Sans SC", sans-serif; }
+@media print { html[data-pdf] .cv-zh { zoom: 0.97; } } /* these faces run a little wider than Apple SD Gothic Neo; keeps it on one page */
 .cv-print { display: none; }
+.cv-print a { color: inherit; text-decoration: none; }
+/* English CV: one-page US/UK layout, same on screen and paper (app/[lang]/resume/page.tsx, EnResume). */
+.cve { --serif: Georgia, "Times New Roman", serif; }
+body:has(.cve) main { max-width: 860px; } /* wide enough that title and place share one line, as on paper */
+.cve-head { text-align: center; margin-bottom: 20px; }
+.cve-head .cv-pdf { margin: 0 0 18px; }
+.cve-name { font-family: var(--serif); font-size: 34px; font-weight: 700; line-height: 1.2; margin: 0; }
+.cve-contact { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.cve-contact a { color: var(--accent); }
+.cve-target { margin: 2px 0 0; font-size: 13.5px; font-style: italic; color: var(--muted); }
+.cve-sec { margin: 0 0 22px; }
+.cve-sec h2 { font-family: var(--serif); font-size: 17px; font-weight: 700; text-transform: uppercase; color: var(--fg); margin: 0 0 8px; padding-bottom: 2px; border-bottom: 1px solid var(--fg); }
+.cve-sec > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cve-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 16px; }
+.cve-row strong { font-family: var(--serif); font-size: 16.5px; font-weight: 700; }
+.cve-row > span { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cve-sub > span { font-style: italic; font-weight: 400; padding-right: 0.12em; } /* italic overhang would clip at the right edge */
+.cve-link strong { transition: color var(--d-color) var(--ease-out); }
+.cve-link:hover strong { color: var(--accent); }
+.cve-points { margin: 4px 0 0; padding-left: 20px; list-style: disc; }
+.cve-points li, .cve-skills li { font-size: 14.5px; line-height: 1.55; }
+.cve-sec > .cve-skills { gap: 2px; }
+@media print {
+  .cve { max-width: none; }
+  .drawer { display: none !important; } /* the menu drawer would otherwise add a blank second page */
+  .cve-head { margin-bottom: 2px; }
+  .cve-name { font-size: 21px; line-height: 1.1; }
+  .cve-contact, .cve-target { font-size: 10px; margin-top: 1px; }
+  .cve-sec { margin-bottom: 5px; }
+  .cve-sec h2 { font-size: 12px; margin-bottom: 4px; break-after: avoid; }
+  .cve-sec > ul { gap: 4px; }
+  .cve-entry { break-inside: avoid; }
+  .cve-row strong { font-size: 11px; }
+  .cve-row > span { font-size: 10px; }
+  .cve-points { margin-top: 1px; padding-left: 14px; }
+  .cve-points li, .cve-skills li { font-size: 10px; line-height: 1.35; }
+}
 .cv-personal { margin: 2px 0 0; font-size: 14px; color: var(--muted); } /* personal line on the Korean resume (military service) */
 @media print {
   @page { size: A4; margin: 16mm 16mm 14mm; }
@@ -1206,10 +1116,10 @@ body:has(.top[data-hidden="true"]) .pj-nav[data-stuck="true"] { transform: trans
 .pt-filter { margin: 0 0 32px; }
 
 /* ---- Reduced motion: nothing travels across the page. Entrances, page fades, sliding panels, hover moves and the package
-   spread are all cuts. The small drawings that move in place (the p-n carriers, the notepad, the runner, the decision loop)
-   keep playing: they are the content of their spot, not a transition, and the p-n strip has its own pause button. ---- */
+   spread are all cuts. The p-n carriers keep playing: they are the content of their spot, not a transition, and the strip
+   has its own pause button. The about drawings show finished (see their own rule). ---- */
 @media (prefers-reduced-motion: reduce) {
-  *:not(:is(.ab-pic, .ab-loop, .pn-move) *), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *:not(.pn-move *), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   /* The poem card still waits 300 ms before closing, as a step with no fade, so the pointer can travel from the word onto it. */
   .poem-card { transition: opacity 0s 300ms, visibility 0s 300ms !important; transform: none; }
   .poem:hover .poem-card, .poem:focus .poem-card, .poem:focus-within .poem-card { transition-delay: 0s !important; }

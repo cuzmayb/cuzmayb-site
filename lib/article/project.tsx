@@ -1,9 +1,9 @@
-import { Link } from "@/lib/link";
-import { pick } from "@/lib/article";
-import { ArticleEnhance, CopyMenu } from "@/lib/article-tools";
+import { Link } from "@/lib/ui/link";
+import { pick } from "@/lib/article/article";
+import { ArticleEnhance, CopyMenu } from "@/lib/article/article-tools";
 import { getAll, related, type Entry, type Lang } from "@/lib/content";
-import { Mark } from "@/lib/mark";
-import { LANG_TAG, T, tr } from "@/lib/t";
+import { Mark } from "@/lib/ui/mark";
+import { LANG_TAG, T, tr } from "@/lib/i18n/t";
 
 // Project page, laid out like the reference: hero (kicker, mark + title, description | cover), a facts row,
 // quick links + tools, a sticky section nav, then "Overview" (key results) and "Records" (the write-up).

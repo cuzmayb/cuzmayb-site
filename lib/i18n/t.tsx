@@ -3,7 +3,7 @@ export const LANGS = ["ko", "en", "zh"] as const;
 export type Lang = (typeof LANGS)[number];
 export type Tr = Record<Lang, string>;
 export const LANG_TAG: Record<Lang, string> = { ko: "ko", en: "en", zh: "zh-CN" }; // for <html lang> and hreflang
-export { T } from "@/lib/t-view";
+export { T } from "@/lib/i18n/t-view";
 
 // Address of a page in a language: Korean has no prefix, the others live under /en and /zh.
 export const href = (lang: Lang, path: string) => (lang === "ko" || !path.startsWith("/") ? path : `/${lang}${path === "/" ? "" : path}`);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectArticle } from "@/lib/project";
-import { pick } from "@/lib/article";
+import { ProjectArticle } from "@/lib/article/project";
+import { pick } from "@/lib/article/article";
 import { getAll, getOne } from "@/lib/content";
 import { asLang, pageMeta } from "@/lib/meta";
 

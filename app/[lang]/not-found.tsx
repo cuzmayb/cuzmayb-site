@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Link } from "@/lib/link";
-import { T, tr } from "@/lib/t";
+import { Link } from "@/lib/ui/link";
+import { T, tr } from "@/lib/i18n/t";
 
 export const metadata: Metadata = { title: "없는 페이지" };
 

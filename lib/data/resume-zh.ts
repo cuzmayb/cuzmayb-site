@@ -1,5 +1,5 @@
-import type { Row } from "@/lib/resume";
-import type { Tr } from "@/lib/t";
+import type { Row } from "@/lib/data/resume";
+import type { Tr } from "@/lib/i18n/t";
 
 // Chinese resume (中文简历), shown on /zh/resume. Chinese résumés read like the Korean one at the top (personal line,
 // education first, separate sections for campus experience, awards and certificates, a short 自我评价 at the end) and like

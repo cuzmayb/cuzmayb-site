@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { asLang, pageMeta } from "@/lib/meta";
-import { pick, tagsAll } from "@/lib/article";
+import { pick, tagsAll } from "@/lib/article/article";
 import { getAll } from "@/lib/content";
-import { T } from "@/lib/t";
+import { T } from "@/lib/i18n/t";
 import { Timeline, type Item } from "./timeline";
 
 type P = { params: Promise<{ lang: string }> };

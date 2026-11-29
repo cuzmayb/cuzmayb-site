@@ -49,4 +49,4 @@ The tagline is **반도체 공부와 프로젝트 기록** (EN "Semiconductor st
 1. Every number has a source; limits and what was not done are stated next to results.
 2. Written for rereading: structure and tables over persuasion.
 3. Real names: the owner's name appears only as the About greeting ("안녕하세요, 정효준입니다" / "Hi, I'm Hyojun Jung"), added back 2026-11-19 at the owner's request; the site itself goes by cuzmayb. No teammates' or professors' names. Roles only.
-4. Resume page, school, department and GPA are back (2026-11-20, owner's request, reversing the removal earlier that day). `/resume` shows the English resume (`lib/resume.ts`, PDF from `npm run resume:pdf`); About states school, graduation date and GPA 4.05/4.5. Phone, birth date, home address and personal email stay off the site.
+4. Resume page, school, department and GPA are back (2026-11-20, owner's request, reversing the removal earlier that day). `/resume` shows the English resume (`lib/data/resume.ts`, PDF from `npm run resume:pdf`); About states school, graduation date and GPA 4.05/4.5. Phone, birth date, home address and personal email stay off the site.

@@ -1,10 +1,10 @@
-import { Link } from "@/lib/link";
-import { pick } from "@/lib/article";
-import { ArticleEnhance, CopyMenu } from "@/lib/article-tools";
+import { Link } from "@/lib/ui/link";
+import { pick } from "@/lib/article/article";
+import { ArticleEnhance, CopyMenu } from "@/lib/article/article-tools";
 import { getAll, related, type Entry, type Lang } from "@/lib/content";
-import { Mark } from "@/lib/mark";
+import { Mark } from "@/lib/ui/mark";
 import { SemFigure } from "@/lib/fig/sem/figure";
-import { dateTr, kw, LANG_TAG, T, tr } from "@/lib/t";
+import { dateTr, kw, LANG_TAG, T, tr } from "@/lib/i18n/t";
 
 // Blog post, laid out like the reference: centred 684px column, breadcrumb + 48px title + author line,
 // a sticky side column (date, reading time, copy) on wide screens, 18px body.

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { asLang, pageMeta } from "@/lib/meta";
-import { Link } from "@/lib/link";
-import { Burger } from "@/lib/burger";
-import { Contacts } from "@/lib/contacts";
-import { HomeFx } from "@/lib/home-fx";
-import { HomeMark } from "@/lib/home-mark";
-import { PillNav } from "@/lib/pill-nav";
-import { Pn } from "@/lib/pn";
-import { Prefs } from "@/lib/prefs";
-import { T } from "@/lib/t";
+import { Link } from "@/lib/ui/link";
+import { Burger } from "@/lib/ui/burger";
+import { Contacts } from "@/lib/widgets/contacts";
+import { HomeFx } from "@/lib/widgets/home-fx";
+import { HomeMark } from "@/lib/widgets/home-mark";
+import { PillNav } from "@/lib/ui/pill-nav";
+import { Pn } from "@/lib/widgets/pn";
+import { Prefs } from "@/lib/ui/prefs";
+import { T } from "@/lib/i18n/t";
 
 type P = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {

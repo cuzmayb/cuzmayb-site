@@ -1,4 +1,4 @@
-import { T, type Tr } from "@/lib/t";
+import { T, type Tr } from "@/lib/i18n/t";
 
 // Three levels, shown as a 3-segment meter (reference: 주요 도구 / 활용 가능 / 사용 경험).
 type Level = 1 | 2 | 3;

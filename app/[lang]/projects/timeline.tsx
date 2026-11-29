@@ -1,10 +1,10 @@
 "use client";
 
-import { Link } from "@/lib/link";
+import { Link } from "@/lib/ui/link";
 import { useEffect, useRef, useState } from "react";
-import { Mark } from "@/lib/mark";
-import { T, type Tr } from "@/lib/t";
-import { useL } from "@/lib/use-lang";
+import { Mark } from "@/lib/ui/mark";
+import { T, type Tr } from "@/lib/i18n/t";
+import { useL } from "@/lib/i18n/use-lang";
 import { Row } from "../blog/post-list";
 
 export type Item = {

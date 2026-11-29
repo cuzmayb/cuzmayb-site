@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Lang, Tr } from "@/lib/t";
+import type { Lang, Tr } from "@/lib/i18n/t";
 
 // toast({ ko, en, zh }) from anywhere; <Toaster /> in the layout shows one message at a time, in the site language.
 export function toast(message: string | Tr) {

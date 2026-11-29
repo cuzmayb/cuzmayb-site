@@ -2,12 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { IntroVideo } from "@/lib/intro-video";
-import { Mark } from "@/lib/mark";
-import { site, youtubeEmbed } from "@/lib/site";
-import { href, T } from "@/lib/t";
-import { toast } from "@/lib/toast";
-import { useL, useLang } from "@/lib/use-lang";
+import { IntroVideo } from "@/lib/widgets/intro-video";
+import { Mark } from "@/lib/ui/mark";
+import { site, youtubeEmbed } from "@/lib/data/site";
+import { href, T } from "@/lib/i18n/t";
+import { toast } from "@/lib/ui/toast";
+import { useL, useLang } from "@/lib/i18n/use-lang";
 
 const HOLD_MS = 1333; // press and hold: heat + pressure + time = thermocompression bond
 const SLOP = 6; // px of movement that cancels a press (no tap, no bond)

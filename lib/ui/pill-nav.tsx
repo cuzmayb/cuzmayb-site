@@ -1,11 +1,11 @@
 "use client";
 
-import { Link } from "@/lib/link";
+import { Link } from "@/lib/ui/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { nav } from "@/lib/site";
-import { bare, T, tr } from "@/lib/t";
-import { useL } from "@/lib/use-lang";
+import { nav } from "@/lib/data/site";
+import { bare, T, tr } from "@/lib/i18n/t";
+import { useL } from "@/lib/i18n/use-lang";
 
 // Insets of the highlighted item inside the group: top, right, bottom, left.
 type Puck = { t: number; r: number; b: number; l: number; show: boolean; jump: boolean };

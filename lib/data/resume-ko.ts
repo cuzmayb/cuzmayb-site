@@ -1,5 +1,5 @@
-import type { Row } from "@/lib/resume";
-import type { Tr } from "@/lib/t";
+import type { Row } from "@/lib/data/resume";
+import type { Tr } from "@/lib/i18n/t";
 
 // Korean resume, written the way Korean hiring forms read: a short core-competency summary, then education with GPA and
 // credits, language and licences, job-related training with the issuing body and hours, project experience with role and

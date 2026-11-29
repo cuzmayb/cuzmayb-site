@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { LEVELS, type LevelId, type Part } from "@/lib/pkg";
-import { T } from "@/lib/t";
+import { LEVELS, type LevelId, type Part } from "@/lib/data/pkg";
+import { T } from "@/lib/i18n/t";
 
 const FOOT = 320; // px of the widest footprint
 const COL_TALL = 110; // px of the GPU and of each HBM, so stacks of equal real height look equal

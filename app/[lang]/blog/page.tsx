@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { asLang, pageMeta } from "@/lib/meta";
 import { getAll } from "@/lib/content";
-import { T } from "@/lib/t";
+import { T } from "@/lib/i18n/t";
 import { PostList, type Post } from "./post-list";
 
 type P = { params: Promise<{ lang: string }> };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { href, LANG_TAG, LANGS, type Lang, type Tr } from "@/lib/t";
+import { href, LANG_TAG, LANGS, type Lang, type Tr } from "@/lib/i18n/t";
 
 // The [lang] segment as a known language, or the 404 page.
 export function asLang(v: string): Lang {

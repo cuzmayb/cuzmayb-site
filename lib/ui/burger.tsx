@@ -1,12 +1,12 @@
 "use client";
 
-import { Link } from "@/lib/link";
+import { Link } from "@/lib/ui/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { nav } from "@/lib/site";
-import { bare, T, tr } from "@/lib/t";
-import { trapTab, useL } from "@/lib/use-lang";
+import { nav } from "@/lib/data/site";
+import { bare, T, tr } from "@/lib/i18n/t";
+import { trapTab, useL } from "@/lib/i18n/use-lang";
 
 // Narrow screens: a burger (bars turn into an X) opens a drawer with the menu; items slide in one by one.
 export function Burger({ className = "" }: { className?: string }) {

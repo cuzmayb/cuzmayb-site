@@ -5,8 +5,8 @@ import { Marked } from "marked";
 import { cache } from "react";
 
 export type Kind = "projects" | "blog" | "concepts";
-export { LANGS, type Lang } from "@/lib/t";
-import { LANGS, type Lang } from "@/lib/t";
+export { LANGS, type Lang } from "@/lib/i18n/t";
+import { LANGS, type Lang } from "@/lib/i18n/t";
 
 // Everything that changes with the language. Korean is the source; x.en.md / x.zh.md sit next to x.md.
 export type Part = {
@@ -96,7 +96,9 @@ function render(content: string, lang: Lang) {
 // Inline figures (SVG) and other HTML tags are markup, not reading, so they are stripped before counting.
 const minutes = (content: string, lang: Lang) => {
   const text = content.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "");
-  return Math.max(1, Math.round(lang === "en" ? text.split(/\s+/).length / 200 : text.replace(/[\s#*|>`\-]/g, "").length / 300));
+  const m = lang === "en" ? text.split(/\s+/).length / 200 : text.replace(/[\s#*|>`\-]/g, "").length / 300;
+  // Shown in steps of 1, 2, 5, 10, 15, 20, ... minutes, rounded to the nearest step.
+  return m < 1.5 ? 1 : m < 3.5 ? 2 : Math.max(5, Math.round(m / 5) * 5);
 };
 
 function part(data: Record<string, any>, content: string, lang: Lang, translated: boolean): Part {

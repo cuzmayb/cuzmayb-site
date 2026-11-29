@@ -1,4 +1,4 @@
-import type { Tr } from "@/lib/t";
+import type { Tr } from "@/lib/i18n/t";
 
 // GPU-HBM Mk1: the HBM team's research package model. Footprints (mm) and thicknesses (µm) below are read from the
 // Fusion documents "(Pure)GPU-HBM Mk1 Assembly" v16 and "GPU_HBM_Water_Actual_Dim" v5 (the latter is drawn at 10x, so

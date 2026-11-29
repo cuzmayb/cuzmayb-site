@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAll } from "@/lib/content";
-import { site } from "@/lib/site";
-import { href, LANG_TAG, LANGS } from "@/lib/t";
+import { site } from "@/lib/data/site";
+import { href, LANG_TAG, LANGS } from "@/lib/i18n/t";
 
 // Every page once per language, each listing its counterparts in the other languages.
 export default function sitemap(): MetadataRoute.Sitemap {

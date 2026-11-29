@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { trapTab, useL } from "@/lib/use-lang";
+import { trapTab, useL } from "@/lib/i18n/use-lang";
 
 // Video dialog opened from the home logo: dimmed, blurred backdrop and a 680x480 rounded card that plays
 // the clip muted on loop with no controls. Esc, the close button or a click outside closes it.

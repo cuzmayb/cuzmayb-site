@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { T, type Tr } from "@/lib/t";
-import { toast } from "@/lib/toast";
-import { trapTab, useL, useLang } from "@/lib/use-lang";
+import { T, type Tr } from "@/lib/i18n/t";
+import { toast } from "@/lib/ui/toast";
+import { trapTab, useL, useLang } from "@/lib/i18n/use-lang";
 
 type Toc = { id: string; text: string }[];
 type Lang = "ko" | "en" | "zh";

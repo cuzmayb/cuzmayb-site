@@ -1,13 +1,13 @@
 "use client";
 
-import { Link } from "@/lib/link";
+import { Link } from "@/lib/ui/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Burger } from "@/lib/burger";
-import { Mark } from "@/lib/mark";
-import { PillNav } from "@/lib/pill-nav";
-import { Prefs } from "@/lib/prefs";
-import { bare } from "@/lib/t";
+import { Burger } from "@/lib/ui/burger";
+import { Mark } from "@/lib/ui/mark";
+import { PillNav } from "@/lib/ui/pill-nav";
+import { Prefs } from "@/lib/ui/prefs";
+import { bare } from "@/lib/i18n/t";
 
 export function Header() {
   const path = usePathname();

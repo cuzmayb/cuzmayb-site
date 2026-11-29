@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { bare, href, LANG_TAG, type Lang } from "@/lib/t";
-import { useL, useLang } from "@/lib/use-lang";
+import { bare, href, LANG_TAG, type Lang } from "@/lib/i18n/t";
+import { useL, useLang } from "@/lib/i18n/use-lang";
 
 const LANGS: { v: Lang; label: string; name: string }[] = [
   { v: "ko", label: "KO", name: "한국어" },

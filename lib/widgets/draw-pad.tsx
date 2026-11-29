@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { T, type Tr } from "@/lib/t";
-import { toast } from "@/lib/toast";
-import { useL } from "@/lib/use-lang";
+import { T, type Tr } from "@/lib/i18n/t";
+import { toast } from "@/lib/ui/toast";
+import { useL } from "@/lib/i18n/use-lang";
 
 // Guestbook doodle pad. Pointer events cover mouse, pen and touch; pen pressure widens the stroke.
 // ponytail: drawings stay in this browser only (localStorage); shared wall needs a backend.

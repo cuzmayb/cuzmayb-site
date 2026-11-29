@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { asLang, pageMeta } from "@/lib/meta";
-import { site } from "@/lib/site";
-import { T, type Tr } from "@/lib/t";
+import { site } from "@/lib/data/site";
+import { T, type Tr } from "@/lib/i18n/t";
 
 type P = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -19,9 +19,15 @@ const SECTIONS: Section[] = [
       {
         k: site.gaId ? { ko: "방문 통계", en: "Visit statistics", zh: "访问统计" } : { ko: "방문 분석", en: "Visit analytics", zh: "访问分析" },
         v: site.gaId
-          ? { ko: "Google Analytics로 본 페이지, 들어온 경로, 머문 시간, 대략적인 지역(국가·도시), 브라우저와 기기 종류를 수집합니다. 이를 위해 Google Analytics 쿠키(_ga로 시작)를 브라우저에 저장해 같은 브라우저의 재방문을 구분합니다. 이름, 이메일 같은 개인을 직접 알아볼 정보는 수집하지 않고, 광고에 쓰지 않습니다. 광고와 회원 가입은 없습니다.", en: "Google Analytics collects the pages you view, where you came from, time on page, approximate location (country and city), and browser and device type. To do this it stores Google Analytics cookies (starting with _ga) in your browser, which tell repeat visits from the same browser apart. Nothing that names you directly, such as a name or email, is collected, and the data is not used for ads. There are no ads and no accounts.", zh: "通过 Google Analytics 收集浏览的页面、来源、停留时间、大致地区（国家、城市）以及浏览器和设备类型。为此会在浏览器中保存 Google Analytics Cookie（以 _ga 开头），用于区分同一浏览器的再次访问。不收集姓名、邮箱等可直接识别个人的信息，也不用于广告。没有广告，也没有账号注册。" }
+          ? { ko: "Google Analytics로 본 페이지, 들어온 경로, 머문 시간, 스크롤 깊이, 외부 링크 클릭과 파일(이력서 PDF 등) 다운로드, 대략적인 지역(국가·도시), 브라우저와 기기 종류를 수집합니다. 이를 위해 Google Analytics 쿠키(_ga로 시작)를 브라우저에 저장해 같은 브라우저의 재방문을 구분합니다. 이름, 이메일 같은 개인을 직접 알아볼 정보는 수집하지 않고, 광고에 쓰지 않습니다. 광고와 회원 가입은 없습니다.", en: "Google Analytics collects the pages you view, where you came from, time on page, how far you scroll, clicks on outside links and file downloads (such as the resume PDF), approximate location (country and city), and browser and device type. To do this it stores Google Analytics cookies (starting with _ga) in your browser, which tell repeat visits from the same browser apart. Nothing that names you directly, such as a name or email, is collected, and the data is not used for ads. There are no ads and no accounts.", zh: "通过 Google Analytics 收集浏览的页面、来源、停留时间、滚动深度、外部链接点击和文件（如简历 PDF）下载、大致地区（国家、城市）以及浏览器和设备类型。为此会在浏览器中保存 Google Analytics Cookie（以 _ga 开头），用于区分同一浏览器的再次访问。不收集姓名、邮箱等可直接识别个人的信息，也不用于广告。没有广告，也没有账号注册。" }
           : { ko: "하지 않습니다. 분석 도구, 광고, 추적 쿠키가 없고 회원 가입도 없습니다.", en: "None. There are no analytics tools, ads or tracking cookies, and no accounts.", zh: "不做。没有分析工具、广告或跟踪 Cookie，也没有账号注册。" },
       },
+      ...(site.gaId
+        ? [{
+            k: { ko: "이용 목적", en: "Why it is used", zh: "使用目的" },
+            v: { ko: "방문자가 어떤 경로로 들어와 어떤 페이지를 거쳐 가는지 파악하고, 그 결과로 사이트 내용과 구성을 고치는 데 씁니다. 비정상 접속 같은 보안 문제가 생겼을 때 원인을 찾고 해결하는 데도 씁니다. 이 밖의 목적으로는 쓰지 않습니다.", en: "To understand how visitors arrive and move through the pages, and to improve the site's content and structure based on that. It is also used to find and fix the cause when a security problem, such as unusual access, comes up. It is not used for anything else.", zh: "用于了解访问者从哪里进入、浏览了哪些页面，并据此改进本站的内容和结构。在出现异常访问等安全问题时，也用于查找原因并解决。不用于其他目的。" },
+          }]
+        : []),
     ],
   },
   {
@@ -34,7 +40,7 @@ const SECTIONS: Section[] = [
       ...(site.gaId
         ? [{
             k: { ko: "Google Analytics", en: "Google Analytics", zh: "Google Analytics" },
-            v: { ko: "방문 통계는 Google이 처리하고 Google 서버(국외 포함)에 보관합니다. 접속 IP는 지역을 추정하는 데만 쓰이고 저장되지 않습니다. 보관 기간은 Google Analytics에서 정한 기간(2개월)입니다.", en: "Visit statistics are processed by Google and kept on Google's servers, which may be outside your country. The IP address is used only to estimate location and is not stored. Data is kept for the period set in Google Analytics (2 months).", zh: "访问统计由 Google 处理，并保存在 Google 的服务器上（可能位于境外）。访问 IP 仅用于推测地区，不会被保存。数据按 Google Analytics 中设定的期限（2 个月）保存。" },
+            v: { ko: "방문 통계는 Google이 처리하고 Google 서버(국외 포함)에 보관합니다. 접속 IP는 지역을 추정하는 데만 쓰이고 저장되지 않습니다. 보관 기간은 Google Analytics에서 정한 기간(14개월)입니다.", en: "Visit statistics are processed by Google and kept on Google's servers, which may be outside your country. The IP address is used only to estimate location and is not stored. Data is kept for the period set in Google Analytics (14 months).", zh: "访问统计由 Google 处理，并保存在 Google 的服务器上（可能位于境外）。访问 IP 仅用于推测地区，不会被保存。数据按 Google Analytics 中设定的期限（14 个月）保存。" },
           }]
         : []),
     ],
@@ -67,7 +73,7 @@ export default function Privacy() {
     <div className="prose privacy">
       <h1><T ko="개인정보 처리 안내" en="Privacy notice" zh="个人信息处理说明" /></h1>
       <p className="lede"><T ko="cuzmayb가 실제로 쓰는 데이터와 그 이유를 간단히 밝힙니다." en="What data cuzmayb actually uses, and why, in brief." zh="简要说明 cuzmayb 实际使用的数据及其原因。" /></p>
-      <p className="privacy-date"><T ko="시행일 · 2026년 11월 25일" en="Effective · Nov 25, 2026" zh="生效日期 · 2026年11月25日" /></p>
+      <p className="privacy-date"><T ko="시행일 · 2026년 11월 30일" en="Effective · Nov 30, 2026" zh="生效日期 · 2026年11月30日" /></p>
       {SECTIONS.map((s) => (
         <section key={s.h.en}>
           <h2><T {...s.h} /></h2>

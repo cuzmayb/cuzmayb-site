@@ -1,15 +1,45 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+// Print fonts for the Chinese resume PDF. Chrome embeds variable and macOS system fonts as Type 3 glyphs (resume-zh.pdf
+// was about 870 KB); static files embed as small subsets. `npm run resume:pdf` opens /zh/resume?pdf, which applies them
+// on screen too so they finish loading before headless Chrome prints (globals.css, `html[data-pdf] .cv-zh`).
+// Imported here, not in the layout, so other pages do not carry these @font-face rules.
+import "@fontsource/noto-sans-sc/400.css";
+import "@fontsource/noto-sans-sc/600.css";
+import "@fontsource/noto-sans-sc/700.css";
 import { asLang, pageMeta } from "@/lib/meta";
-import { Link } from "@/lib/link";
-import { activities, certification, education, interest, language, military, name, projects, skills, type Row } from "@/lib/resume";
-import { activitiesKo, educationKo, interestKo, licenseKo, nameKo, personalKo, projectsKo, skillsKo, summaryKo, trainingKo } from "@/lib/resume-ko";
-import { awardsZh, campusZh, certZh, educationZh, intentZh, nameZh, personalZh, projectsZh, selfZh, skillsZh } from "@/lib/resume-zh";
-import { site } from "@/lib/site";
-import { T, tr } from "@/lib/t";
+import { Link } from "@/lib/ui/link";
+import { activities, education, interest, name, projects, skills, type Row } from "@/lib/data/resume";
+import { activitiesKo, educationKo, interestKo, licenseKo, nameKo, personalKo, projectsKo, skillsKo, summaryKo, trainingKo } from "@/lib/data/resume-ko";
+import { awardsZh, campusZh, certZh, educationZh, intentZh, nameZh, personalZh, projectsZh, selfZh, skillsZh } from "@/lib/data/resume-zh";
+import { site } from "@/lib/data/site";
+import { T } from "@/lib/i18n/t";
 
 type P = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   return pageMeta(asLang((await params).lang), "/resume", { title: { ko: "이력서", en: "Resume", zh: "简历" }, description: { ko: "학력, 프로젝트, 수상, 도구를 한 장으로 정리한 이력서.", en: "Education, projects, awards and tools on one page.", zh: "一页整理的学历、项目、获奖与工具。" } });
+}
+
+const printKr = localFont({
+  src: [
+    { path: "../../../node_modules/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2", weight: "400" },
+    { path: "../../../node_modules/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2", weight: "600" },
+    { path: "../../../node_modules/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2", weight: "700" },
+  ],
+  preload: false,
+  adjustFontFallback: false,
+  variable: "--font-print",
+});
+
+// Contact line, printed only (the site header already has these). Links stay clickable in the PDF.
+const bare = (u: string) => u.replace(/^https:\/\/(www\.)?/, "");
+function Contact() {
+  return (
+    <p className="cv-print">
+      <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.github}>{bare(site.github)}</a>
+      {site.linkedin && <> · <a href={site.linkedin}>{bare(site.linkedin)}</a></>}
+    </p>
+  );
 }
 
 const W = (w: Row["when"]) => (typeof w === "string" ? w : <T {...w} />);
@@ -55,14 +85,14 @@ function Section({ title, rows }: { title: string; rows: Row[] }) {
 }
 
 // Three different documents, one per site language, each written to that market's conventions and with its own PDF:
-// Korean resume (lib/resume-ko.ts), Chinese 简历 (lib/resume-zh.ts), English CV (lib/resume.ts, below).
+// Korean resume (lib/data/resume-ko.ts), Chinese 简历 (lib/data/resume-zh.ts), English CV (lib/data/resume.ts, below).
 function ZhResume() {
   return (
-    <div className="cv" lang="zh-CN">
+    <div className={`cv cv-zh ${printKr.variable}`} lang="zh-CN">
       <header className="cv-head">
         <h1 className="page">个人简历</h1>
         <p className="cv-name">{nameZh}</p>
-        <p className="cv-print">{site.email} · {site.github.replace("https://", "")}</p>
+        <Contact />
         <p className="cv-personal">{personalZh}</p>
         <p className="cv-interest">{intentZh}</p>
         <a className="cv-pdf" href="/resume-zh.pdf" download>下载 PDF</a>
@@ -92,7 +122,7 @@ function KoResume() {
       <header className="cv-head">
         <h1 className="page">이력서</h1>
         <p className="cv-name">{nameKo}</p>
-        <p className="cv-print">{site.email} · {site.github.replace("https://", "")}</p>
+        <Contact />
         <p className="cv-personal">{personalKo}</p>
         <p className="cv-interest">{interestKo}</p>
         <a className="cv-pdf" href="/resume-ko.pdf" download>PDF 받기</a>
@@ -117,24 +147,60 @@ export default async function Resume({ params }: P) {
   const lang = asLang((await params).lang);
   if (lang === "ko") return <KoResume />;
   if (lang === "zh") return <ZhResume />;
+  return <EnResume />;
+}
+
+// English CV in the one-page US/UK layout: name and contact centred, ruled section headings, and per entry the
+// organisation and place on one line, the role and dates in italics under it. Same layout on screen and in the PDF.
+function EnEntry({ r }: { r: Row }) {
+  const title = r.title && <strong><T {...r.title} /></strong>;
   return (
-    <div className="cv">
-      <header className="cv-head">
-        <h1 className="page"><T {...tr.resume} /></h1>
-        <p className="cv-name">{name}</p>
-        <p className="cv-print">{site.email} · {site.github.replace("https://", "")}</p>
-        <p className="cv-interest">{interest}</p>
-        {site.resume && <a className="cv-pdf" href={site.resume} download><T ko="PDF 받기" en="Download PDF" zh="下载 PDF" /></a>}
-      </header>
-      <div lang="en">
-        <Section title="EDUCATION" rows={education} />
-        <Section title="RESEARCH & PROJECTS" rows={projects} />
-        <Section title="TECHNICAL SKILLS" rows={skills} />
-        <Section title="FAB TRAINING & CERTIFICATIONS" rows={certification} />
-        <Section title="HONORS & ACTIVITIES" rows={activities} />
-        <Section title="LANGUAGES" rows={language} />
-        <Section title="MILITARY SERVICE" rows={military} />
+    <li className="cve-entry">
+      <div className="cve-row">
+        {r.href ? <Link href={r.href} className="cve-link">{title}</Link> : title}
+        <span>{r.where ?? W(r.when)}</span>
       </div>
+      {r.sub && (
+        <div className="cve-row cve-sub">
+          <span><T {...r.sub} /></span>
+          {r.where && <span>{W(r.when)}</span>}
+        </div>
+      )}
+      {r.points && <ul className="cve-points">{r.points.map((p, i) => <li key={i}><T {...p} /></li>)}</ul>}
+    </li>
+  );
+}
+
+function EnSec({ title, rows }: { title: string; rows: Row[] }) {
+  return (
+    <section className="cve-sec">
+      <h2>{title}</h2>
+      <ul>{rows.map((r, i) => <EnEntry key={i} r={r} />)}</ul>
+    </section>
+  );
+}
+
+const bareUrl = (u: string) => u.replace(/^https:\/\/(www\.)?/, "");
+
+function EnResume() {
+  return (
+    <div className="cve" lang="en">
+      <header className="cve-head">
+        {site.resume && <a className="cv-pdf" href={site.resume} download>Download PDF</a>}
+        <h1 className="cve-name">{name}</h1>
+        <p className="cve-contact">
+          {site.linkedin && <><a href={site.linkedin}>LinkedIn</a> | </>}
+          <a href={site.github}>{bareUrl(site.github)}</a> | <a href={`mailto:${site.email}`}>{site.email}</a> | <a href="https://cuzmayb.com">cuzmayb.com</a>
+        </p>
+        <p className="cve-target">{interest}</p>
+      </header>
+      <EnSec title="Education" rows={education} />
+      <EnSec title="Research & Projects" rows={projects} />
+      <EnSec title="Honors & Activities" rows={activities} />
+      <section className="cve-sec">
+        <h2>Skills & Additional Information</h2>
+        <ul className="cve-skills">{skills.map((s) => <li key={s.label}><b>{s.label}:</b> {s.text}</li>)}</ul>
+      </section>
     </div>
   );
 }

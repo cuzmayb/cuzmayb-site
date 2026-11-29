@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local review notes (hiring panel)
 .hiring-panel/
+
+# Obsidian vault settings
+.obsidian/

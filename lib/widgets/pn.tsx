@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useL } from "@/lib/use-lang";
+import { useL } from "@/lib/i18n/use-lang";
 
 // Energy band diagram of a p-n junction, as a strip under the first screen. The conduction band (upper line) and the
 // valence band (lower line) step down from the p side to the n side; the dashed line is the Fermi level, flat at

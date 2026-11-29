@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { asLang, pageMeta } from "@/lib/meta";
-import { Exploded } from "@/lib/exploded";
+import { Exploded } from "@/lib/widgets/exploded";
 
 type P = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {

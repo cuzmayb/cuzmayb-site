@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getAll } from "@/lib/content";
-import { Link } from "@/lib/link";
+import { Link } from "@/lib/ui/link";
 import { asLang, pageMeta } from "@/lib/meta";
-import { T, tr } from "@/lib/t";
+import { T, tr } from "@/lib/i18n/t";
 
 type P = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
