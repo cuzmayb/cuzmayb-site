@@ -1,7 +1,7 @@
 import { Link } from "@/lib/link";
 import { pick } from "@/lib/article";
 import { ArticleEnhance, CopyMenu } from "@/lib/article-tools";
-import { related, type Entry, type Lang } from "@/lib/content";
+import { getAll, related, type Entry, type Lang } from "@/lib/content";
 import { Mark } from "@/lib/mark";
 import { SemFigure } from "@/lib/fig/sem/figure";
 import { dateTr, kw, LANG_TAG, T, tr } from "@/lib/t";
@@ -10,6 +10,11 @@ import { dateTr, kw, LANG_TAG, T, tr } from "@/lib/t";
 // a sticky side column (date, reading time, copy) on wide screens, 18px body.
 export function PostArticle({ e, lang: cur }: { e: Entry; lang: Lang }) {
   const rel = related(e);
+  // Blog only: the neighbouring posts by date, like the 이전 글 / 다음 글 pair on Naver and Tistory. getAll is newest first.
+  const list = e.kind === "blog" ? getAll("blog") : [];
+  const at = list.findIndex((o) => o.slug === e.slug);
+  const older = at >= 0 ? list[at + 1] : undefined;
+  const newer = at > 0 ? list[at - 1] : undefined;
   // Blog posts and concept notes share this layout; only the way back differs.
   const home = e.kind === "concepts" ? { href: "/concepts", name: tr.concepts, back: tr.backConcepts } : { href: "/blog", name: tr.blog, back: tr.backBlog };
   return (
@@ -74,6 +79,17 @@ export function PostArticle({ e, lang: cur }: { e: Entry; lang: Lang }) {
       })}
 
       <div className="post-foot">
+        {(older || newer) && (
+          <nav className="post-nav" aria-label={{ ko: "이전 글과 다음 글", en: "Previous and next posts", zh: "上一篇与下一篇" }[cur]}>
+            {[{ e: older, label: { ko: "이전 글", en: "Previous", zh: "上一篇" } }, { e: newer, label: { ko: "다음 글", en: "Next", zh: "下一篇" } }].map(({ e: o, label }) =>
+              o ? (
+                <Link key={label.en} href={`/blog/${o.slug}`}>
+                  <span className="kind"><T {...label} /></span> <T {...pick(o, "title")} />
+                </Link>
+              ) : null,
+            )}
+          </nav>
+        )}
         {rel.length > 0 && (
           <section className="related">
             <h2><T {...tr.related} /></h2>
