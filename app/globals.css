@@ -798,8 +798,8 @@ body:has(.top[data-hidden="true"]) .pj-nav[data-stuck="true"] { transform: trans
 .ab-run .rn-ground { animation: rn-ground 0.3s linear infinite; }
 .ab-run .rn-speed { animation: rn-speed 0.46s ease-out infinite; }
 /* A low block comes in at the ground's speed (60 units/s) and is jumped over in a parabola; then a projectile flies in fast at head
-   height (about 200 units/s) and the runner ducks under it. Ducking is a real crouch: the legs fold further (hips drop about 7 units)
-   and the body lowers into a crouched run (see below). */
+   height (about 200 units/s); the runner dodges it by pulling back with a boxer's guard and counters with a straight
+   (see below). */
 .ab-run .rn-obs rect { fill: var(--card); stroke: var(--fg); stroke-width: 1.2; }
 /* The projectile: a ball with a tail that thins and fades behind it (a gradient in the markup, taking the accent as currentColor),
    and two fine streaks beside the tail. */
@@ -817,37 +817,59 @@ body:has(.top[data-hidden="true"]) .pj-nav[data-stuck="true"] { transform: trans
 .ab-run .rn-run-legs { animation: rn-run-legs 4s step-end infinite; }
 .ab-run .rn-stand2 { animation: rn-stand2 4s step-end infinite; }
 .ab-run .rn-tuck { animation: rn-tuck 4s step-end infinite; }
-@keyframes rn-run-legs { 0% { opacity: 1; } 16% { opacity: 0; } 41.5% { opacity: 1; } 66% { opacity: 0; } 86% { opacity: 1; } }
-@keyframes rn-low-legs { 0% { opacity: 0; } 66% { opacity: 1; } 86% { opacity: 0; } }
-@keyframes rn-stand2 { 0% { opacity: 0; } 16% { opacity: 1; } 18.5% { opacity: 0; } 38.5% { opacity: 1; } 41.5% { opacity: 0; } }
-@keyframes rn-tuck { 0% { opacity: 0; } 18.5% { opacity: 1; } 38.5% { opacity: 0; } }
+@keyframes rn-run-legs { 0% { opacity: 1; } 19.5% { opacity: 0; } 37.5% { opacity: 1; } 69% { opacity: 0; } 89% { opacity: 1; } }
+@keyframes rn-low-legs { 0% { opacity: 0; } 69% { opacity: 1; } 89% { opacity: 0; } }
+@keyframes rn-stand2 { 0% { opacity: 0; } 19.5% { opacity: 1; } 22% { opacity: 0; } 34% { opacity: 1; } 37.5% { opacity: 0; } }
+@keyframes rn-tuck { 0% { opacity: 0; } 22% { opacity: 1; } 34% { opacity: 0; } }
 .ab-run .rn-move { animation: rn-jump 4s infinite; }
 .ab-run .rn-upper { transform-origin: 47px 41px; animation: rn-lean 4s ease-in-out infinite; }
 .ab-run .rn-neck { transform-box: view-box; transform-origin: 51px 25px; animation: rn-neck 4s ease-in-out infinite; }
-/* Ducking: the running legs are swapped for a lower running stride (hips 4 units down, knees bent deep), while the upper
-   body follows the hips down, leans 30 degrees and the head tucks a further 35 degrees from the neck. */
+/* During the dodge the running legs are swapped for a lower, bent-knee stride (hips 4 units down); the upper body follows
+   the hips down. */
 .ab-run :is(.rn-leg2, .rn-shin2) { transform-box: view-box; }
 .ab-run .rn-low-legs { opacity: 0; animation: rn-low-legs 4s step-end infinite; }
 .ab-run .rn-leg2 { transform-origin: 47px 45px; animation: rn-thigh-low 0.76s linear infinite; }
 .ab-run .rn-shin2 { transform-origin: 47px 57px; animation: rn-knee-low 0.76s linear infinite; }
 .ab-run .rn-leg2.rn-b, .ab-run .rn-leg2.rn-b .rn-shin2 { animation-delay: -0.38s; }
-.ab-run :is(.rn-leg, .rn-shin, .rn-arm, .rn-body, .rn-ground, .rn-speed, .rn-low, .rn-high, .rn-move, .rn-lower, .rn-upper, .rn-run-legs, .rn-stand2, .rn-tuck, .rn-neck, .rn-low-legs, .rn-leg2, .rn-shin2) { animation-play-state: paused; }
-.ab-run[data-open] :is(.rn-leg, .rn-shin, .rn-arm, .rn-body, .rn-ground, .rn-speed, .rn-low, .rn-high, .rn-move, .rn-lower, .rn-upper, .rn-run-legs, .rn-stand2, .rn-tuck, .rn-neck, .rn-low-legs, .rn-leg2, .rn-shin2) { animation-play-state: running; }
+.ab-run :is(.rn-leg, .rn-shin, .rn-arm, .rn-body, .rn-ground, .rn-speed, .rn-low, .rn-high, .rn-move, .rn-lower, .rn-upper, .rn-run-legs, .rn-stand2, .rn-tuck, .rn-neck, .rn-low-legs, .rn-leg2, .rn-shin2, .rn-swing, .rn-guard-n, .rn-guard-f, .rn-punch) { animation-play-state: paused; }
+.ab-run[data-open] :is(.rn-leg, .rn-shin, .rn-arm, .rn-body, .rn-ground, .rn-speed, .rn-low, .rn-high, .rn-move, .rn-lower, .rn-upper, .rn-run-legs, .rn-stand2, .rn-tuck, .rn-neck, .rn-low-legs, .rn-leg2, .rn-shin2, .rn-swing, .rn-guard-n, .rn-guard-f, .rn-punch) { animation-play-state: running; }
 @keyframes rn-low { 0% { transform: translateX(0); } 55%, 100% { transform: translateX(-132px); } }
 @keyframes rn-high { 0%, 68% { transform: translateX(0); } 86%, 100% { transform: translateX(-150px); } }
 /* The jump is a parabola: the ground passes at a constant speed, and the height follows a quadratic in time. The two curves
    below are the exact cubic forms of a quadratic ease-out (rising) and ease-in (falling), so there is no flat top and the
-   apex (28.5%) is when the block is right under the feet. A short crouch comes before take-off and after landing. */
+   apex (28.4%) is when the block is right under the feet. The apex is 14 units above the crouch and each half takes 0.3 s,
+   about real gravity at this scale (a 50-unit body), so the hop reads as a hop and not a float. A short crouch comes before
+   take-off and after landing, and the legs tuck only once the feet have left the ground. */
 @keyframes rn-jump {
-  0%, 16% { transform: none; animation-timing-function: ease-out; }
-  18.5% { transform: translateY(2px); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
-  28.5% { transform: translateY(-17px); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
-  38.5% { transform: translateY(2px); animation-timing-function: ease-out; }
-  41.5%, 100% { transform: none; }
+  0%, 19.5% { transform: none; animation-timing-function: ease-out; }
+  21% { transform: translateY(2px); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+  28.4% { transform: translateY(-12px); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+  35.8% { transform: translateY(2px); animation-timing-function: ease-out; }
+  37.5%, 100% { transform: none; }
 }
-@keyframes rn-lean { 0%, 65% { transform: none; } 67%, 84% { transform: translateY(4px) rotate(30deg); } 86%, 100% { transform: none; } }
-@keyframes rn-neck { 0%, 65% { transform: none; } 67.5%, 83.5% { transform: rotate(35deg); } 86%, 100% { transform: none; } }
-@keyframes rn-thigh-low { 0% { transform: rotate(-45deg); } 25% { transform: rotate(-20deg); } 50% { transform: rotate(15deg); } 65% { transform: rotate(0deg); } 85% { transform: rotate(-55deg); } 100% { transform: rotate(-45deg); } }
+/* Dodge and counter, boxer style: as the ball comes in the hands snap up to the chin and the knees bend (the low legs and a
+   4-unit drop). The upper body pulls back 60 degrees from the hips, chin tucked, so the head drops under the ball's line
+   (the ball flies at upright head height). Once the tail has passed the head (about 82%), the body snaps forward and the
+   near hand throws a straight, then the guard comes down and the stride picks up again. */
+@keyframes rn-lean {
+  0%, 68.9% { transform: none; }
+  69%, 70% { transform: translateY(4px); animation-timing-function: ease-out; }
+  73.5%, 81.5% { transform: translateY(4px) rotate(-60deg); animation-timing-function: ease-in-out; }
+  83.5%, 85.5% { transform: translateY(4px) rotate(8deg); animation-timing-function: ease-in-out; }
+  88%, 88.9% { transform: translateY(4px); }
+  89%, 100% { transform: none; }
+}
+@keyframes rn-neck { 0%, 70% { transform: none; animation-timing-function: ease-out; } 73.5%, 81.5% { transform: rotate(20deg); animation-timing-function: ease-in-out; } 83.5%, 100% { transform: none; } }
+.ab-run :is(.rn-guard-n, .rn-guard-f, .rn-punch) { opacity: 0; }
+.ab-run .rn-swing { animation: rn-swing 4s step-end infinite; }
+.ab-run .rn-guard-n { animation: rn-guard-n 4s step-end infinite; }
+.ab-run .rn-guard-f { animation: rn-guard-f 4s step-end infinite; }
+.ab-run .rn-punch { animation: rn-punch 4s step-end infinite; }
+@keyframes rn-swing { 0% { opacity: 1; } 66% { opacity: 0; } 89% { opacity: 1; } }
+@keyframes rn-guard-n { 0% { opacity: 0; } 66% { opacity: 1; } 83% { opacity: 0; } 85.5% { opacity: 1; } 89% { opacity: 0; } }
+@keyframes rn-guard-f { 0% { opacity: 0; } 66% { opacity: 0.45; } 89% { opacity: 0; } }
+@keyframes rn-punch { 0% { opacity: 0; } 83% { opacity: 1; } 85.5% { opacity: 0; } }
+@keyframes rn-thigh-low { 0% { transform: rotate(-45deg); } 25% { transform: rotate(-20deg); } 50% { transform: rotate(15deg); } 65% { transform: rotate(0deg); } 85% { transform: rotate(-60deg); } 100% { transform: rotate(-45deg); } }
 @keyframes rn-knee-low { 0% { transform: rotate(50deg); } 25% { transform: rotate(60deg); } 50% { transform: rotate(55deg); } 65% { transform: rotate(110deg); } 85% { transform: rotate(95deg); } 100% { transform: rotate(50deg); } }
 @keyframes rn-thigh { 0% { transform: rotate(-28deg); } 25% { transform: rotate(0deg); } 50% { transform: rotate(32deg); } 65% { transform: rotate(14deg); } 85% { transform: rotate(-38deg); } 100% { transform: rotate(-28deg); } }
 @keyframes rn-knee { 0% { transform: rotate(8deg); } 25% { transform: rotate(14deg); } 50% { transform: rotate(18deg); } 65% { transform: rotate(100deg); } 85% { transform: rotate(70deg); } 100% { transform: rotate(8deg); } }
