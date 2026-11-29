@@ -1,29 +1,31 @@
 ---
 title: FCC, BCC
-group: Crystal structure
-summary: The differences in properties between FCC and BCC come from the close-packed plane and the APF (atomic packing factor).
+slug: fcc-bcc
+date: 2026-11-28
+group: 결정 구조
+summary: FCC와 BCC의 성질 차이는 close-packed plane과 APF(atomic packing factor)에서 나온다.
 tags:
-  - Crystal structure
+  - 결정 구조
   - FCC
   - BCC
 ---
 
-Anything without a label is covered in Materials Science (at the level of the Callister textbook). Parts taught in more advanced courses carry the course name, like <span class="lv">Course</span>. Course names vary a little from school to school.
+표시가 없는 내용은 재료과학(Callister 교재 수준)에서 배운다. 그보다 위 과목에서 다루는 부분에는 <span class="lv">과목</span>처럼 과목 이름을 표시했다.
 
-## Looking for the real meaning
+## Back to Basics
 
-When I first studied FCC and BCC, I memorized the number of atoms, the coordination number, and the APF. FCC 0.74, BCC 0.68. Then I moved on, thinking "it's denser, so its properties must differ."
+FCC와 BCC를 처음 공부할 때 원자 수, coordination number(배위수), APF를 외웠다. FCC 0.74, BCC 0.68. 그리고 "더 빽빽하니까 성질이 다르겠지" 하고 넘어갔다.
 
-The number of slip systems is where I got stuck. FCC has 12, while BCC has up to 48, depending on how you count. If BCC has more paths to slip along, why does it stretch less, and why does it even break at low temperature?
+그러다 slip system(슬립계) 개수를 보고 막혔다. FCC는 12개인데 BCC는 세는 방식에 따라 48개까지 된다. 미끄러질 길이 더 많은 BCC가 왜 덜 늘어나고, 저온에서는 깨지기까지 하는지.
 
-Memorizing atom counts, close-packed planes, and APF did not tell me how the properties of FCC and BCC are decided. So I went back to the principles. This page sets down what I understood the second time around.
+원자 수, close-packed plane(최밀면), APF를 외워서는 FCC와 BCC의 성질이 어떻게 결정되는지 이해할 수 없었다. 그래서 원리를 다시 파고들었다. 이 페이지는 그렇게 다시 이해한 내용을 정리한 것이다.
 
-## What the two structures look like
+## 두 구조의 모양
 
-FCC (face-centered cubic) has atoms at the 8 corners of a cubic unit cell and at the centers of its 6 faces. BCC (body-centered cubic) has atoms at the 8 corners and at 1 point in the very center of the cube.
+FCC(face-centered cubic, 면심입방)는 정육면체 unit cell(단위정)의 꼭짓점 8곳과 면 6곳의 중심에 원자가 있다. BCC(body-centered cubic, 체심입방)는 꼭짓점 8곳과 정육면체 한가운데 1곳에 원자가 있다.
 
 <figure class="fig">
-<svg viewBox="0 0 680 270" style="width:min(680px,100%)" role="img" aria-label="Left, FCC unit cell: eight corner atoms and six face-center atoms, with the front-face diagonal marked. Right, BCC unit cell: eight corner atoms and one body-center atom, with the body diagonal marked">
+<svg viewBox="0 0 680 270" style="width:min(680px,100%)" role="img" aria-label="왼쪽 FCC 단위정: 꼭짓점 원자 여덟 개와 면 중심 원자 여섯 개, 앞면 대각선 표시. 오른쪽 BCC 단위정: 꼭짓점 원자 여덟 개와 체심 원자 한 개, 체대각선 표시">
 <g fill="none" stroke="currentColor" stroke-width="1.5">
 <path d="M130 155H270M130 155V15M60 200L130 155" stroke-dasharray="4 4" opacity="0.55"/>
 <path d="M60 200H200V60H60ZM200 200L270 155V15L200 60M60 60L130 15H270"/>
@@ -57,39 +59,39 @@ FCC (face-centered cubic) has atoms at the 8 corners of a cubic unit cell and at
 <text x="165" y="258" font-size="15" text-anchor="middle" font-weight="600" fill="currentColor">BCC</text>
 </g>
 </svg>
-<figcaption>Navy marks the corner atoms, red the face-center (FCC) and body-center (BCC) atoms. Gray dashed edges and faded atoms are hidden at the back. The red dotted lines are the directions in which atoms touch: the face diagonal (⟨110⟩) in FCC and the body diagonal (⟨111⟩) in BCC. Atoms are drawn smaller than scale so the cell is easier to see.</figcaption>
+<figcaption>남색은 꼭짓점 원자, 빨강은 면 중심(FCC)·체심(BCC) 원자. 회색 점선 모서리와 흐린 원자는 뒤쪽에 가려진 것이다. 빨간 점선은 원자가 맞닿는 방향으로, FCC는 면 대각선(⟨110⟩), BCC는 체대각선(⟨111⟩)이다. 원자 크기는 보기 쉽게 줄여 그렸다.</figcaption>
 </figure>
 
-## By the numbers
+## 숫자로 보기
 
-| Item | FCC | BCC |
+| 항목 | FCC | BCC |
 |---|---|---|
-| Atoms per unit cell | 8 × 1/8 + 6 × 1/2 = 4 | 8 × 1/8 + 1 = 2 |
+| unit cell 안의 원자 수 | 8 × 1/8 + 6 × 1/2 = 4 | 8 × 1/8 + 1 = 2 |
 | coordination number | 12 | 8 |
-| Direction in which atoms touch | Face diagonal: <math><msqrt><mn>2</mn></msqrt></math> a = 4r | Body diagonal: <math><msqrt><mn>3</mn></msqrt></math> a = 4r |
-| lattice parameter and atomic radius | a = 2<math><msqrt><mn>2</mn></msqrt></math> r | a = 4r/<math><msqrt><mn>3</mn></msqrt></math> |
+| 원자가 맞닿는 방향 | 면 대각선: <math><msqrt><mn>2</mn></msqrt></math> a = 4r | 체대각선: <math><msqrt><mn>3</mn></msqrt></math> a = 4r |
+| lattice parameter(격자상수)와 원자 반지름 | a = 2<math><msqrt><mn>2</mn></msqrt></math> r | a = 4r/<math><msqrt><mn>3</mn></msqrt></math> |
 | APF | π/(3<math><msqrt><mn>2</mn></msqrt></math>) ≈ 0.74 | π<math><msqrt><mn>3</mn></msqrt></math>/8 ≈ 0.68 |
-| [close-packed plane](/concepts/close-packed) | {111} | None ({110} is the densest, but not close-packed) |
+| [close-packed plane](/concepts/close-packed) | {111} | 없음 ({110}이 가장 조밀하지만 최밀면은 아님) |
 | [close-packed direction](/concepts/close-packed) | ⟨110⟩ | ⟨111⟩ |
-| Main slip systems | {111}⟨110⟩, 12 | {110}⟨111⟩, 12; 48 counting {112} and {123} |
-| [Low-temperature behavior](/concepts/ductility-dbtt) | Stays ductile | DBTT (ductile-to-brittle transition) |
-| Typical metals | <span class="semi">Cu</span>, <span class="semi">Al</span>, <span class="semi">Ni</span>, <span class="semi">Ag</span>, <span class="semi">Au</span>, γ-Fe | α-Fe, <span class="semi">Cr</span>, Mo, <span class="semi">W</span>, <span class="semi">Ta</span>, V, Nb |
+| 주 slip system | {111}⟨110⟩ 12개 | {110}⟨111⟩ 12개, {112}·{123}까지 치면 48개 |
+| [저온 거동](/concepts/ductility-dbtt) | ductility(연성) 유지 | DBTT(ductile-to-brittle transition, 연성-취성 전이) |
+| 대표 금속 | <span class="semi">Cu</span>, <span class="semi">Al</span>, <span class="semi">Ni</span>, <span class="semi">Ag</span>, <span class="semi">Au</span>, γ-Fe | α-Fe, <span class="semi">Cr</span>, Mo, <span class="semi">W</span>, <span class="semi">Ta</span>, V, Nb |
 
-Metals in red are used in semiconductor interconnects, processing, and packaging. Where each one is used is listed in the table "Metals used in semiconductor interconnects and packaging" just below.
+빨간색은 반도체 배선·공정·패키징에 쓰이는 금속이다. 어디에 쓰이는지는 바로 아래 「반도체 배선·패키징에 쓰이는 금속」 표에 정리했다.
 
-To see where the numbers in the table come from, open the sections below. Each calculation builds on the one above it.
+표의 숫자와 계산은 아래를 펼쳐 보면 된다.
 
 <details>
-<summary>Counting atoms per unit cell</summary>
+<summary>unit cell 안의 원자 수 세기</summary>
 
-Unit cells stack like bricks with no gaps. So an atom on a unit cell boundary (a corner or a face) is shared with the neighboring cells that share that boundary. All you need to count is how many unit cells share one atom.
+unit cell은 벽돌처럼 빈틈없이 쌓여 있다. 그래서 unit cell 경계(꼭짓점, 면) 위에 있는 원자는 그 경계를 공유하는 이웃 unit cell들과 나눠 가진다. 원자 하나를 몇 개의 unit cell이 나눠 갖는지만 세면 된다.
 
-- **Corner:** When cubes are stacked, 8 of them meet at one corner (2 front-back × 2 left-right × 2 up-down). So one unit cell's share of a corner atom is 1/8.
-- **Face:** Exactly two unit cells meet at each face. So the share is 1/2.
-- **Inside:** An atom fully inside the unit cell belongs to that cell alone. The share is 1.
+- **꼭짓점:** 정육면체를 쌓으면 한 꼭짓점에 정육면체 8개가 모인다(앞뒤 2 × 좌우 2 × 위아래 2). 그래서 꼭짓점 원자 하나에서 한 unit cell이 갖는 몫은 1/8이다.
+- **면 위:** 면 하나는 정확히 두 unit cell이 맞대고 있다. 그래서 1/2이다.
+- **안쪽:** unit cell 안에 완전히 들어 있는 원자는 그 unit cell 혼자 갖는다. 1이다.
 
 <figure class="fig">
-<svg viewBox="0 0 620 270" style="width:min(620px,100%)" role="img" aria-label="Planes cutting atoms. A corner atom is cut by three planes into 8 pieces, and only the one piece inside the unit cell is red. An atom on a face is cut by one plane, and only its half is red. The atom in the center is red as a whole">
+<svg viewBox="0 0 620 270" style="width:min(620px,100%)" role="img" aria-label="원자를 자르는 면. 꼭짓점 원자는 세 면에 잘려 8조각이 되고 그중 unit cell 안의 한 조각만 빨강. 면 위 원자는 면 하나에 잘려 반쪽만 빨강. 한가운데 원자는 통째로 빨강">
 <circle cx="115" cy="112" r="46" fill="currentColor" opacity="0.12"/>
 <path d="M155.3 120.1L155.3 118.4L155.2 116.7L155.0 115.0L154.8 113.3L154.5 111.6L154.2 109.9L153.8 108.2L153.3 106.5L152.8 104.8L152.2 103.1L151.6 101.5L150.9 99.8L150.2 98.2L149.4 96.6L148.5 95.0L147.6 93.4L146.7 91.9L145.6 90.4L144.6 88.9L143.5 87.5L142.4 86.1L141.2 84.7L140.0 83.4L138.7 82.2L137.4 80.9L136.1 79.8L134.7 78.6L133.3 77.6L131.9 76.5L130.4 75.6L129.0 74.7L127.5 73.8L125.9 73.0L124.4 72.3L122.9 71.6L121.3 71.0L119.7 70.5L118.2 70.0L116.6 69.6L115.0 69.2L115.0 69.2L114.1 69.8L113.3 70.5L112.4 71.2L111.5 72.0L110.7 72.9L109.8 73.8L109.0 74.8L108.1 75.9L107.3 77.0L106.5 78.1L105.7 79.3L104.9 80.6L104.2 81.9L103.4 83.2L102.7 84.6L102.0 86.1L101.3 87.5L100.6 89.1L100.0 90.6L99.3 92.2L98.7 93.8L98.1 95.5L97.6 97.1L97.1 98.8L96.6 100.5L96.1 102.2L95.7 104.0L95.2 105.7L94.9 107.5L94.5 109.3L94.2 111.1L93.9 112.8L93.7 114.6L93.4 116.4L93.3 118.2L93.1 119.9L93.0 121.7L92.9 123.4L92.8 125.1L92.8 126.8L92.8 126.8L94.4 127.1L96.1 127.4L97.7 127.6L99.4 127.9L101.1 128.1L102.9 128.3L104.6 128.4L106.4 128.6L108.2 128.7L109.9 128.8L111.7 128.8L113.5 128.9L115.4 128.9L117.2 128.9L119.0 128.8L120.8 128.7L122.5 128.6L124.3 128.5L126.1 128.4L127.8 128.2L129.5 128.0L131.3 127.8L132.9 127.5L134.6 127.3L136.2 127.0L137.8 126.7L139.3 126.3L140.8 126.0L142.3 125.6L143.8 125.2L145.1 124.7L146.5 124.3L147.8 123.8L149.0 123.4L150.2 122.9L151.3 122.3L152.4 121.8L153.4 121.3L154.4 120.7L155.3 120.1Z" fill="var(--accent)"/>
 <circle cx="115" cy="112" r="46" fill="none" stroke="currentColor" stroke-width="1.2"/>
@@ -112,36 +114,36 @@ Unit cells stack like bricks with no gaps. So an atom on a unit cell boundary (a
 <path d="M329.7 67.1L329.0 66.9L328.3 66.8L327.6 66.7L326.9 66.7L326.1 66.8L325.4 66.9L324.6 67.1L323.8 67.3L323.1 67.6L322.3 67.9L321.5 68.3L320.8 68.7L320.0 69.2" stroke-dasharray="5 4" opacity="0.9"/></g>
 <circle cx="510" cy="112" r="46" fill="var(--accent)"/>
 <g font-size="11" fill="currentColor" text-anchor="middle">
-<text x="115" y="214">Corner atom</text><text x="115" y="231">3 planes (dashed) cut it into 8</text><text x="115" y="248" fill="var(--accent)">piece inside the cell = 1/8</text>
-<text x="320" y="214">Atom on a face</text><text x="320" y="231">1 plane (dashed) cuts it in half</text><text x="320" y="248" fill="var(--accent)">piece inside the cell = 1/2</text>
-<text x="510" y="214">Atom in the center</text><text x="510" y="231">no plane cuts it</text><text x="510" y="248" fill="var(--accent)">whole = 1</text>
+<text x="115" y="214">꼭짓점 원자</text><text x="115" y="231">세 면(점선)이 8조각으로 자름</text><text x="115" y="248" fill="var(--accent)">unit cell 안 조각 = 1/8</text>
+<text x="320" y="214">면 위의 원자</text><text x="320" y="231">면 하나(점선)가 반으로 자름</text><text x="320" y="248" fill="var(--accent)">unit cell 안 조각 = 1/2</text>
+<text x="510" y="214">한가운데 원자</text><text x="510" y="231">자르는 면이 없음</text><text x="510" y="248" fill="var(--accent)">통째로 = 1</text>
 </g>
 </svg>
-<figcaption>Each atom is drawn as a ball, showing how the unit cell boundaries cut it. Dashed lines mark where a boundary passes (long dashes in front, short dashes behind), and the red piece is the share that falls inside the unit cell being counted. The three thick lines on the left are unit cell edges running out from the corner, and the gray plane in the middle is a unit cell face that splits the atom in half.</figcaption>
+<figcaption>원자를 공으로 보고, unit cell 경계면이 공을 어떻게 자르는지 그렸다. 점선이 경계면이 지나가는 자리(앞쪽은 긴 점선, 뒤쪽은 짧은 점선)이고, 빨간 조각이 unit cell 내부에 들어오는 모양이다. 왼쪽 굵은 선 세 개는 꼭짓점에서 뻗어 나가는 unit cell 모서리, 가운데 회색 면은 원자를 반으로 가르는 unit cell 면이다.</figcaption>
 </figure>
 
-| Structure | Corners | Face centers | Body center | Total |
+| 구조 | 꼭짓점 | 면 중심 | 체심 | 합 |
 |---|---|---|---|---|
-| FCC | 8 × 1/8 = 1 | 6 × 1/2 = 3 | None | 4 |
-| BCC | 8 × 1/8 = 1 | None | 1 × 1 = 1 | 2 |
+| FCC | 8 × 1/8 = 1 | 6 × 1/2 = 3 | 없음 | 4 |
+| BCC | 8 × 1/8 = 1 | 없음 | 1 × 1 = 1 | 2 |
 
 </details>
 
 <details>
-<summary>Counting the coordination number</summary>
+<summary>coordination number 세기</summary>
 
-The coordination number is the number of neighbors touching one atom (at the nearest distance). Pick an atom and count the neighbors at that distance.
+coordination number는 한 원자에 맞닿은(가장 가까운 거리에 있는) 이웃 원자의 수다. 원자 하나를 골라 같은 거리에 있는 이웃을 센다.
 
 <figure class="fig">
-<svg viewBox="0 0 580 270" style="width:min(580px,100%)" role="img" aria-label="Left, FCC: 6 neighbors in the same layer, 3 in the layer above, 3 in the layer below. Right, BCC: lines joining the body-center atom to the 8 corners">
+<svg viewBox="0 0 580 270" style="width:min(580px,100%)" role="img" aria-label="왼쪽 FCC: 같은 층 6개, 위층 3개, 아래층 3개 이웃. 오른쪽 BCC: 체심 원자와 꼭짓점 8개를 잇는 선">
 <g fill="currentColor" opacity="0.75"><circle cx="154" cy="120" r="18"/><circle cx="132" cy="158.1" r="18"/><circle cx="88" cy="158.1" r="18"/><circle cx="66" cy="120" r="18"/><circle cx="88" cy="81.9" r="18"/><circle cx="132" cy="81.9" r="18"/></g>
 <circle cx="110" cy="120" r="18" fill="var(--accent)"/>
 <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.5 3"><circle cx="110" cy="94.6" r="18"/><circle cx="88" cy="132.7" r="18"/><circle cx="132" cy="132.7" r="18"/></g>
 <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"><circle cx="132" cy="107.3" r="18"/><circle cx="88" cy="107.3" r="18"/><circle cx="110" cy="145.4" r="18"/></g>
 <g font-size="11" fill="currentColor">
-<text x="190" y="80">● same layer 6</text>
-<text x="190" y="98" fill="var(--accent)">○ layer above 3 (red dashed)</text>
-<text x="190" y="116">○ layer below 3 (dashed)</text>
+<text x="190" y="80">● 같은 층 6</text>
+<text x="190" y="98" fill="var(--accent)">○ 위층 3 (빨간 점선)</text>
+<text x="190" y="116">○ 아래층 3 (점선)</text>
 </g>
 <text x="150" y="240" font-size="12" text-anchor="middle" fill="currentColor">FCC: 6 + 3 + 3 = 12</text>
 <g fill="none" stroke="currentColor" stroke-width="1.5">
@@ -152,22 +154,22 @@ The coordination number is the number of neighbors touching one atom (at the nea
 <circle cx="430" cy="180" r="9" fill="currentColor" opacity="0.4"/>
 <g fill="currentColor"><circle cx="370" cy="220" r="9"/><circle cx="490" cy="220" r="9"/><circle cx="490" cy="100" r="9"/><circle cx="370" cy="100" r="9"/><circle cx="550" cy="180" r="9"/><circle cx="550" cy="60" r="9"/><circle cx="430" cy="60" r="9"/></g>
 <circle cx="460" cy="140" r="10" fill="var(--accent)"/>
-<text x="460" y="255" font-size="12" text-anchor="middle" fill="currentColor">BCC: 8 corners = 8</text>
+<text x="460" y="255" font-size="12" text-anchor="middle" fill="currentColor">BCC: 꼭짓점 8개 = 8</text>
 </svg>
-<figcaption>The red atom is the reference atom. For FCC, one layer of the close-packed plane {111} is seen from above: 6 neighbors in the same layer, plus 3 each sitting in the hollows of the layers directly above and below. In BCC, the body-center atom touches the 8 corners along the body diagonals. Atoms are drawn smaller than scale for clarity.</figcaption>
+<figcaption>빨간 원자가 기준 원자다. FCC는 close-packed plane {111} 한 층을 위에서 본 모습으로, 같은 층 6개에 바로 위아래 층의 오목한 자리에 앉은 3개씩이 더해진다. BCC는 체심 원자가 꼭짓점 8개와 체대각선 방향으로 맞닿는다. 원자 크기는 보기 쉽게 줄여 그렸다.</figcaption>
 </figure>
 
-A larger coordination number means each atom touches more neighbors, and there is that much less empty space. 12 is the maximum possible for balls of equal size.
+coordination number가 클수록 원자 하나가 이웃과 더 많이 맞닿아 있다는 뜻이고, 그만큼 빈 공간이 줄어든다. 12는 같은 크기 공으로 만들 수 있는 최댓값이다.
 
 </details>
 
 <details>
-<summary>Lattice parameter and atomic radius</summary>
+<summary>lattice parameter와 원자 반지름</summary>
 
-Treat the atoms as hard balls and find the line along which they touch inside the unit cell; that gives the relation between a and r. In FCC the atoms touch along the face diagonal, in BCC along the body diagonal. Four radii (r + 2r + r) fit on that line.
+원자를 단단한 공으로 보면, unit cell 안에서 원자끼리 맞닿는 선을 찾으면 a와 r의 관계가 나온다. FCC는 면 대각선 위에서, BCC는 체대각선 위에서 원자가 맞닿는다. 그 선 위에 반지름이 4개(r + 2r + r) 놓인다.
 
 <figure class="fig">
-<svg viewBox="0 0 500 270" style="width:min(500px,100%)" role="img" aria-label="Left: on one face of FCC, three atoms touch along the face diagonal, length 4r. Right: on a diagonal section of BCC, three atoms touch along the body diagonal, length 4r">
+<svg viewBox="0 0 500 270" style="width:min(500px,100%)" role="img" aria-label="왼쪽 FCC 한 면에서 면 대각선 위 원자 세 개가 맞닿아 길이 4r. 오른쪽 BCC 대각 단면에서 체대각선 위 원자 세 개가 맞닿아 길이 4r">
 <rect x="55" y="50" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <g fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1"><circle cx="55" cy="50" r="42.4"/><circle cx="175" cy="50" r="42.4"/><circle cx="55" cy="170" r="42.4"/><circle cx="175" cy="170" r="42.4"/></g>
 <circle cx="115" cy="110" r="42.4" fill="var(--accent)" opacity="0.45"/>
@@ -180,37 +182,37 @@ Treat the atoms as hard balls and find the line along which they touch inside th
 <text x="272" y="114" font-size="12" text-anchor="middle" fill="currentColor">a</text>
 <text x="360.7" y="186" font-size="12" text-anchor="middle" fill="currentColor">√2 a</text>
 <g font-size="12" fill="currentColor" text-anchor="middle">
-<text x="115" y="238">FCC face diagonal: √2 a = 4r</text><text x="115" y="256">→ a = 2√2 r</text>
-<text x="360.7" y="238">BCC body diagonal: √3 a = 4r</text><text x="360.7" y="256">→ a = 4r/√3</text>
+<text x="115" y="238">FCC 한 면: 면 대각선 √2 a = 4r</text><text x="115" y="256">→ a = 2√2 r</text>
+<text x="360.7" y="238">BCC 대각 단면: 체대각선 √3 a = 4r</text><text x="360.7" y="256">→ a = 4r/√3</text>
 </g>
 </svg>
-<figcaption>The red line is where the atoms touch. The left is one face of the FCC unit cell; the right is a slanted section through the BCC unit cell that contains the body diagonal (<math><msqrt><mn>2</mn></msqrt></math> a wide, a tall). Both are drawn to scale.</figcaption>
+<figcaption>빨간 선이 원자가 맞닿는 선이다. 왼쪽은 FCC unit cell의 한 면, 오른쪽은 BCC unit cell을 체대각선이 지나가게 비스듬히 자른 단면(가로 <math><msqrt><mn>2</mn></msqrt></math> a, 세로 a)이다. 실제 비율대로 그렸다.</figcaption>
 </figure>
 
-| Structure | Line of contact | Its length | Result |
+| 구조 | 맞닿는 선 | 그 길이 | 결과 |
 |---|---|---|---|
-| FCC | Face diagonal | <math><msqrt><mn>2</mn></msqrt></math> a = 4r | a = 2<math><msqrt><mn>2</mn></msqrt></math> r |
-| BCC | Body diagonal | <math><msqrt><mn>3</mn></msqrt></math> a = 4r | a = 4r/<math><msqrt><mn>3</mn></msqrt></math> |
+| FCC | 면 대각선 | <math><msqrt><mn>2</mn></msqrt></math> a = 4r | a = 2<math><msqrt><mn>2</mn></msqrt></math> r |
+| BCC | 체대각선 | <math><msqrt><mn>3</mn></msqrt></math> a = 4r | a = 4r/<math><msqrt><mn>3</mn></msqrt></math> |
 
 </details>
 
 <details>
-<summary>Calculating the APF</summary>
+<summary>APF 계산</summary>
 
-The APF is the fraction of a box (the unit cell) taken up by balls (atoms) when you fill it.
+APF는 상자(unit cell)를 공(원자)으로 채웠을 때 공이 차지한 부피의 비율이다.
 
-**APF = (atoms per unit cell × volume of one atom) ÷ unit cell volume**
+**APF = (unit cell 안 원자 수 × 원자 하나의 부피) ÷ unit cell 부피**
 
-One atom has a volume of (4/3)πr³ ≈ 4.19 r³. Plug in the atom count and the expression for a in terms of r from the two steps above, and r³ cancels, leaving only a number.
+원자 하나의 부피는 (4/3)πr³ ≈ 4.19 r³이다. 앞의 두 단계에서 구한 원자 수와 a = (r의 식)을 넣으면 r³이 약분되어 숫자만 남는다.
 
-| Structure | Total atom volume | Unit cell volume a³ | APF |
+| 구조 | 원자 부피 합 | unit cell 부피 a³ | APF |
 |---|---|---|---|
 | FCC | 4 × 4.19 r³ ≈ 16.8 r³ | (2<math><msqrt><mn>2</mn></msqrt></math> r)³ ≈ 22.6 r³ | π/(3<math><msqrt><mn>2</mn></msqrt></math>) ≈ 0.74 |
 | BCC | 2 × 4.19 r³ ≈ 8.4 r³ | (4r/<math><msqrt><mn>3</mn></msqrt></math>)³ ≈ 12.3 r³ | π<math><msqrt><mn>3</mn></msqrt></math>/8 ≈ 0.68 |
 | Si (diamond cubic) | 8 × 4.19 r³ ≈ 33.5 r³ | (8r/<math><msqrt><mn>3</mn></msqrt></math>)³ ≈ 98.5 r³ | π<math><msqrt><mn>3</mn></msqrt></math>/16 ≈ 0.34 |
 
 <figure class="fig">
-<svg viewBox="0 0 560 190" style="width:min(560px,100%)" role="img" aria-label="Bars with the unit cell volume set to 100, showing the share taken by atoms. FCC 74, BCC 68, Si 34">
+<svg viewBox="0 0 560 190" style="width:min(560px,100%)" role="img" aria-label="unit cell 부피를 100으로 둔 막대에서 원자가 차지하는 비율. FCC 74, BCC 68, Si 34">
 <g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="80" y="20" width="400" height="26"/><rect x="80" y="75" width="400" height="26"/><rect x="80" y="130" width="400" height="26"/></g>
 <rect x="80" y="20" width="296" height="26" fill="var(--accent)" opacity="0.75"/>
 <rect x="80" y="75" width="272" height="26" fill="var(--accent)" opacity="0.75"/>
@@ -220,64 +222,65 @@ One atom has a volume of (4/3)πr³ ≈ 4.19 r³. Plug in the atom count and the
 <text x="490" y="38">0.74</text><text x="490" y="93">0.68</text><text x="490" y="148">0.34</text>
 </g>
 <g font-size="10" fill="currentColor" opacity="0.8">
-<text x="80" y="60">atoms 16.8 r³ / box 22.6 r³</text><text x="80" y="115">atoms 8.4 r³ / box 12.3 r³</text><text x="80" y="170">atoms 33.5 r³ / box 98.5 r³</text>
+<text x="80" y="60">원자 16.8 r³ / 상자 22.6 r³</text><text x="80" y="115">원자 8.4 r³ / 상자 12.3 r³</text><text x="80" y="170">원자 33.5 r³ / 상자 98.5 r³</text>
 </g>
 </svg>
-<figcaption>The whole bar is the unit cell volume and the red part is the volume taken by atoms. Si has an FCC lattice, but each atom touches only 4 others (a = 8r/<math><msqrt><mn>3</mn></msqrt></math>), so more than half the space is empty.</figcaption>
+<figcaption>막대 전체가 unit cell 부피, 빨간 부분이 원자가 차지한 부피다. Si는 lattice가 FCC지만 원자가 4개씩만 맞닿아(a = 8r/<math><msqrt><mn>3</mn></msqrt></math>) 빈 공간이 절반을 넘는다.</figcaption>
 </figure>
 
-0.74 is the highest value you can reach by stacking balls of equal size. HCP has the same 0.74.
+0.74는 같은 크기의 공을 쌓아서 얻을 수 있는 가장 높은 값이다. HCP도 같은 0.74다.
 
 </details>
 
-### Metals used in semiconductor interconnects and packaging
+### 공정에 쓰이는 금속
 
-<span class="lv">Semiconductor Processing·Electronic Packaging</span>
+<span class="lv">반도체공정·전자패키징</span>
 
-| Structure | Metal | Where it is used |
+| 구조  | 금속  | 쓰이는 곳                                                                                      |
+| --- | --- | ------------------------------------------------------------------------------------------ |
+| FCC | Cu  | 배선(BEOL interconnect), TSV, RDL, Cu pillar bump                                            |
+| FCC | Al  | bond pad, 예전 배선                                                                            |
+| FCC | Au  | wire bonding, 표면 마감(ENIG)                                                                  |
+| FCC | Ni  | UBM(under bump metallization)의 barrier·wetting layer (Cu 확산 차단, solder와의 반응 제어), ENIG의 Ni층 |
+| FCC | Ag  | die attach용 sintering paste, solder 합금 성분                                                  |
+| BCC | W   | contact·via plug                                                                           |
+| BCC | Ta  | Cu diffusion barrier (Ta/TaN). 공정에 따라 BCC인 α-Ta 대신 tetragonal β-Ta가 생기기도 한다                |
+| BCC | Cr  | UBM adhesion layer                                                                         |
+
+배선 금속으로 FCC(Cu, Al, Au, Ag)가 많이 쓰이는 이유는 비저항이 낮고 ductility가 좋기 때문이다. 상온 벌크 비저항은 Ag, Cu, Au, Al이 약 1.6~2.7 µΩ·cm로 낮고, FCC는 쉽게 움직이는 slip system이 많아 얇게 증착하고 눌러 붙여도 잘 버틴다. BCC 계열인 W와 Ta는 melting point가 높고 diffusion이 느리지만, 쓰이는 이유는 각각 다르다. W는 WF₆ 기반 CVD의 충진성 때문에 contact·via plug로 쓰고, Ta는 Cu와 거의 섞이지 않아 Ta/TaN barrier로 쓴다.
+
+## 판단하는 순서
+
+결정구조에서 성질을 읽을 때는 두 갈래로 나눠 본다.
+
+| 갈래 | 순서 | 설명하는 성질 |
 |---|---|---|
-| FCC | Cu | Interconnects (BEOL interconnect), TSV, RDL, Cu pillar bump |
-| FCC | Al | Bond pads, older interconnects |
-| FCC | Au | Wire bonding, surface finish (ENIG) |
-| FCC | Ni | UBM (under bump metallization), plating seed and barrier |
-| FCC | Ag | Sintering paste for die attach, a component of solder alloys |
-| BCC | W | Contact and via plugs |
-| BCC | Ta | Cu diffusion barrier (Ta/TaN). Depending on the process, tetragonal β-Ta can form instead of BCC α-Ta |
-| BCC | Cr | UBM adhesion layer |
+| 기계적 거동 | close-packed plane이 있나 → dislocation(전위)이 쉽게 움직이나 | ductility, strength, DBTT |
+| 부피·이동 | APF·coordination number → interstitial site(틈새 자리) 크기 | density, solid solubility(고용도), diffusion |
 
-Most interconnect metals are FCC because they conduct well and are ductile enough to survive being drawn thin and pressed together. The BCC metals (W, Ta) have high melting points and slow diffusion, so they serve as plugs and barriers.
+## 기계적 거동
 
-## The order of reasoning
+금속이 늘어나는 건 원자면이 한 칸씩 미끄러지기 때문이다. 실제로는 면 전체가 한 번에 미끄러지지 않고, dislocation이라는 선 결함이 면 위를 지나가면서 한 줄씩 옮겨 간다. 그래서 "얼마나 잘 늘어나나"는 "dislocation이 얼마나 쉽게 움직이나"와 같은 질문이다.
 
-When reading properties from a crystal structure, split the question into two branches.
+### Peierls stress
 
-| Branch | Order | Properties it explains |
-|---|---|---|
-| Mechanical behavior | Is there a close-packed plane → do dislocations move easily | ductility, strength, DBTT |
-| Volume and transport | APF and coordination number → size of the interstitial sites | density, solid solubility, diffusion |
+<span class="lv">재료강도학</span>
 
-## Mechanical behavior: the close-packed plane sets them apart
+dislocation이 한 칸 움직일 때마다 원자들은 에너지 언덕을 하나씩 넘는다. 이 언덕을 넘는 데 필요한 응력이 Peierls stress(τ_P)이고, Peierls-Nabarro model은 이렇게 근사한다.
 
-A metal stretches because planes of atoms slip past each other one step at a time. In reality the whole plane does not slip at once. A line defect called a dislocation sweeps across the plane and moves the atoms one row at a time. So "how well does it stretch" is the same question as "how easily do dislocations move."
+**τ_P ≈ K · exp(−2π w / b)**
 
-### Resistance of the lattice: Peierls stress
+- G: shear modulus(전단 탄성계수), ν: Poisson's ratio
+- b: Burgers vector 크기, 한 번 미끄러질 때 옮겨 가는 거리
+- w: dislocation width(전위 폭). slip plane 사이 간격 d에 비례한다.
+- K와 w는 dislocation 종류에 따라 다르다(Hull & Bacon 기준). edge dislocation은 K = 2G/(1 − ν), w ≈ d/(1 − ν)이고, screw dislocation은 K = 2G, w ≈ d다.
 
-<span class="lv">Mechanical Behavior of Materials</span>
+w, 곧 d가 크고 b가 작을수록 exponential 항이 빠르게 작아진다. 면 사이가 넓고 한 걸음이 짧을수록 잘 미끄러진다는 뜻이다. close-packed plane은 원자가 빽빽해서 면 간격 d가 가장 넓고, close-packed direction은 원자 사이가 가장 가까워 b가 가장 짧다. slip이 close-packed plane과 direction에서 일어나는 이유다.
 
-Every time a dislocation moves one step, the atoms climb over an energy hill. The stress needed to get over this hill is the Peierls stress (τ_P), and the Peierls-Nabarro model approximates it as follows.
-
-**τ_P ≈ [2G / (1 − ν)] · exp(−2π w / b)**
-
-- G: shear modulus, ν: Poisson's ratio
-- b: magnitude of the Burgers vector, the distance moved in one slip step
-- w: dislocation width. It is proportional to the spacing d between slip planes: w ≈ d/(1 − ν) for an edge dislocation and w ≈ d for a screw dislocation.
-
-The larger w (that is, d) and the smaller b, the faster the exponential term shrinks. In other words, the wider the gap between planes and the shorter each step, the easier the slip. A close-packed plane is packed tight with atoms, so its interplanar spacing d is the largest, and a close-packed direction has atoms closest together, so b is the shortest. That is why slip happens on close-packed planes and directions.
-
-The formula is an approximation derived by assuming the dislocation core lies flat on one plane, and the prefactor and the form of the exponent vary a little between textbooks. Use it to read the trend, an exponential sensitivity to d/b, rather than absolute values.
+이 식은 dislocation core가 한 면 위에 납작하게 놓여 있다고 가정해서 유도한 근사이고, 앞의 계수와 지수 표기는 교재마다 조금씩 다르다. 절대값보다 d/b에 지수적으로 민감하다는 경향을 읽는 데 쓴다.
 
 <figure class="fig">
-<svg viewBox="0 0 650 240" style="width:min(650px,100%)" role="img" aria-label="Left: atomic layers above and below the slip plane, plane spacing d, Burgers vector b, and the periodic energy hills. Right: the FCC dislocation core spread over one plane, and the BCC screw dislocation core spread toward three planes">
+<svg viewBox="0 0 650 240" style="width:min(650px,100%)" role="img" aria-label="왼쪽: slip plane 위아래 원자층과 면 간격 d, Burgers vector b, 주기적인 에너지 언덕. 오른쪽: FCC는 한 면 위로 퍼진 dislocation core, BCC screw dislocation core는 세 면 쪽으로 퍼짐">
 <g fill="currentColor" opacity="0.85">
 <circle cx="30" cy="70" r="14"/><circle cx="70" cy="70" r="14"/><circle cx="110" cy="70" r="14"/><circle cx="150" cy="70" r="14"/><circle cx="190" cy="70" r="14"/><circle cx="230" cy="70" r="14"/>
 </g>
@@ -291,58 +294,58 @@ The formula is an approximation derived by assuming the dislocation core lies fl
 </g>
 <text x="90" y="34" font-size="12" text-anchor="middle" fill="currentColor">b</text>
 <text x="268" y="91" font-size="12" fill="currentColor">d</text>
-<text x="14" y="140" font-size="11" fill="currentColor">energy</text>
+<text x="14" y="140" font-size="11" fill="currentColor">에너지</text>
 <path d="M20 185Q30 160 40 185T60 185T80 185T100 185T120 185T140 185T160 185T180 185T200 185T220 185T240 185" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
-<text x="130" y="220" font-size="11" text-anchor="middle" fill="currentColor">hill crossed at each step b = Peierls barrier</text>
+<text x="130" y="220" font-size="11" text-anchor="middle" fill="currentColor">한 칸(b)마다 넘는 언덕 = Peierls barrier</text>
 <path d="M300 80H420" stroke="currentColor" stroke-width="1.5"/>
 <rect x="335" y="76" width="50" height="8" fill="var(--accent)" opacity="0.3"/>
 <g stroke="var(--accent)" stroke-width="2"><path d="M335 80V64M327 80H343"/><path d="M385 80V64M377 80H393"/></g>
 <text x="425" y="84" font-size="11" fill="currentColor">{111}</text>
 <text x="360" y="108" font-size="11" text-anchor="middle" fill="currentColor">stacking fault</text>
-<text x="360" y="150" font-size="11" text-anchor="middle" fill="currentColor">FCC: 2 Shockley partials,</text>
-<text x="360" y="165" font-size="11" text-anchor="middle" fill="currentColor">a planar core on one plane</text>
+<text x="360" y="150" font-size="11" text-anchor="middle" fill="currentColor">FCC: Shockley partial 2개로</text>
+<text x="360" y="165" font-size="11" text-anchor="middle" fill="currentColor">한 면 위에 퍼진 planar core</text>
 <g stroke="currentColor" stroke-width="1" opacity="0.6"><path d="M515 75H615"/><path d="M540 118L590 32"/><path d="M590 118L540 32"/></g>
 <g fill="var(--accent)" opacity="0.45">
 <ellipse cx="565" cy="75" rx="24" ry="6"/><ellipse cx="565" cy="75" rx="24" ry="6" transform="rotate(60 565 75)"/><ellipse cx="565" cy="75" rx="24" ry="6" transform="rotate(120 565 75)"/>
 </g>
 <text x="565" y="150" font-size="11" text-anchor="middle" fill="currentColor">BCC screw dislocation:</text>
-<text x="565" y="165" font-size="11" text-anchor="middle" fill="currentColor">non-planar core, spread</text>
-<text x="565" y="180" font-size="11" text-anchor="middle" fill="currentColor">toward three {110} planes</text>
-<text x="565" y="195" font-size="11" text-anchor="middle" fill="currentColor">(viewed along ⟨111⟩)</text>
+<text x="565" y="165" font-size="11" text-anchor="middle" fill="currentColor">{110} 세 면 쪽으로 퍼진</text>
+<text x="565" y="180" font-size="11" text-anchor="middle" fill="currentColor">non-planar core</text>
+<text x="565" y="195" font-size="11" text-anchor="middle" fill="currentColor">(⟨111⟩ 축을 따라 본 모습)</text>
 </svg>
-<figcaption>Left: atomic layers above and below the slip plane (red dashed line). Each slip step of b crosses one Peierls barrier. Right: the shape of the dislocation core. FCC is seen from the side and BCC looking down the ⟨111⟩ axis; these are schematics, not to scale.</figcaption>
+<figcaption>왼쪽: slip plane(빨간 점선) 위아래 원자층. 한 칸 b씩 미끄러질 때마다 Peierls barrier를 하나씩 넘는다. 오른쪽: dislocation core 모양. FCC는 옆에서, BCC는 ⟨111⟩ 축을 따라 내려다본 모식도이고, BCC core는 교재의 세 갈래 모델로 그렸다. 축척은 맞지 않다.</figcaption>
 </figure>
 
-### The formula alone does not separate FCC from BCC
+### Dislocation core
 
-<span class="lv">Mechanical Behavior of Materials</span>
+<span class="lv">재료강도학</span>
 
-Work out d/b for the main slip systems and the result is surprising.
+주 slip system의 d/b를 직접 계산해 보면 의외의 결과가 나온다.
 
 | | slip system | d | b | d/b |
 |---|---|---|---|---|
 | FCC | {111}⟨110⟩ | a/<math><msqrt><mn>3</mn></msqrt></math> | a/<math><msqrt><mn>2</mn></msqrt></math> | <math><msqrt><mn>2</mn><mo>/</mo><mn>3</mn></msqrt></math> ≈ 0.816 |
 | BCC | {110}⟨111⟩ | a/<math><msqrt><mn>2</mn></msqrt></math> | <math><msqrt><mn>3</mn></msqrt></math>a/2 | <math><msqrt><mn>2</mn><mo>/</mo><mn>3</mn></msqrt></math> ≈ 0.816 |
 
-The two values are exactly the same. By the formula above, the Peierls stress should be similar too. Yet the low-temperature flow stress of real BCC metals is far higher than that of FCC and much more sensitive to temperature. The difference comes from the shape of the dislocation core. The assumption behind the Peierls-Nabarro formula holds for FCC and fails for BCC.
+두 값이 정확히 같다. 위 식대로라면 Peierls stress도 비슷해야 한다. 그런데 실제 BCC 금속의 저온 flow stress(유동 응력)는 FCC보다 훨씬 크고 온도에 민감하다. 차이는 dislocation core(전위 중심부)의 모양에서 나온다. Peierls-Nabarro 식의 가정이 FCC에는 맞고 BCC에는 맞지 않는 것이다.
 
-- **FCC.** On the close-packed plane {111}, a dislocation splits into two Shockley partial dislocations with a ribbon of stacking fault between them. The Burgers vector of a partial is shorter, a/<math><msqrt><mn>6</mn></msqrt></math>, so d/b grows to <math><msqrt><mn>2</mn></msqrt></math> ≈ 1.41. The core lies spread flat on one plane (a planar core), so it glides easily along that plane, and the lattice resistance is small enough that temperature barely affects it.
-- **BCC.** There is no close-packed plane for the core to spread flat on. The core of a ½⟨111⟩ screw dislocation spreads in three dimensions, toward the three {110} planes that share the ⟨111⟩ axis (a non-planar core). The whole line cannot move over at once. Instead a short segment jumps ahead one step to form a kink-pair, and the kinks then run sideways to advance the line. This process relies on thermal activation, so it gets sharply harder as the temperature drops.
+- **FCC.** close-packed plane {111} 위에서 dislocation이 두 개의 Shockley partial dislocation으로 갈라지고, 그 사이에 stacking fault(적층결함) 띠가 생긴다. partial의 Burgers vector는 a/<math><msqrt><mn>6</mn></msqrt></math>으로 더 짧아서 d/b가 <math><msqrt><mn>2</mn></msqrt></math> ≈ 1.41로 커진다. core가 한 면 위에 납작하게 퍼져 있어(planar core) 그 면을 따라 쉽게 미끄러지고, 격자 저항이 작아 온도에 거의 영향받지 않는다.
+- **BCC.** 납작하게 퍼질 close-packed plane이 없다. ½⟨111⟩ screw dislocation의 core는 ⟨111⟩ 축을 공유하는 {110} 세 면 쪽으로 입체적으로 퍼진다(non-planar core). 이건 교재 모델(degenerate core)이고, 2000년대 이후 DFT 계산에서는 Mo, Ta, W 등에서 세 갈래로 갈라지지 않은 compact core(non-degenerate core)가 나온다. 어느 쪽이든 한 면 위에 납작하게 놓이지 않는다는 점은 같아서 아래 결론은 그대로다. 움직이려면 선 전체가 한 번에 넘어가지 못하고, 짧은 구간이 한 칸 튀어 나가는 kink-pair를 만든 뒤 그 kink가 옆으로 번지며 전진한다. 이 과정은 thermal activation(열활성화)에 기대기 때문에 온도가 낮아질수록 급격히 어려워진다.
 
-At a low enough temperature, the stress needed to move dislocations exceeds the stress at which a crack grows (the cleavage stress). The metal then breaks before it stretches. That is the DBTT. In FCC the flow stress does not rise much even at low temperature, so dislocations keep coming out of the crack tip and relieve the stress. That is why FCC shows almost no such transition, and why the DBTT has to be managed separately when designing with structural steel (BCC).
+온도가 충분히 낮아지면 dislocation을 움직이는 데 필요한 응력이 균열이 자라는 응력(cleavage stress)보다 커진다. 그러면 늘어나기 전에 먼저 깨진다. 이게 DBTT다. FCC는 저온에서도 flow stress가 크게 오르지 않아, 균열 끝에서 dislocation이 계속 나와 응력을 풀어 준다. 그래서 이 전이가 거의 나타나지 않는다. 구조용 강(BCC)을 설계할 때 DBTT를 따로 관리하는 이유다.
 
-To sum up, the close-packed plane does two jobs. It provides slip systems with a large d/b, and it gives the dislocation a single plane to spread flat on. Count only the number of slip systems and you reach the wrong conclusion that "BCC bends more easily."
+정리하면 close-packed plane이 하는 일은 두 가지다. d/b가 큰 slip system을 만들고, dislocation이 그 한 면 위에 납작하게 퍼질 자리를 준다. slip system 개수만 세면 "BCC가 더 잘 휜다"는 틀린 결론이 나온다.
 
-## Volume and transport: where the APF comes in
+## APF가 쓰이는 곳
 
-The APF difference (0.74 versus 0.68) is too small to explain the difference in ductility. It matters instead for elements that sit in the empty space between atoms, the interstitial sites.
+APF 차이(0.74 대 0.68)는 ductility 차이를 설명하기엔 작다. 대신 원자 사이 빈 공간, 즉 interstitial site에 들어가는 원소를 다룰 때 쓰인다.
 
-This is the second place where it gets confusing. BCC has more empty space, yet carbon dissolves far more in FCC γ-Fe. The maximum solid solubility of carbon is about 2.1 wt% in γ-Fe and about 0.02 wt% in BCC α-Fe.
+여기서 한 번 더 헷갈린다. BCC가 빈 공간이 더 많은데, 탄소는 FCC인 γ-Fe에 훨씬 많이 녹는다. γ-Fe의 최대 solid solubility는 약 2.1 wt%, BCC인 α-Fe는 약 0.02 wt%다.
 
-The reason is how the empty space is divided up. In FCC, the six atoms around an octahedral site are all at the same distance, so the space is gathered into one large site (r/R ≈ 0.414). BCC has more empty space in total, but it is broken up into many small sites. Its octahedral site has two atoms pressed close along one axis, so r/R is only about 0.155, and even the largest site, the tetrahedral site, has r/R ≈ 0.291.
+이유는 빈 공간이 어떻게 나뉘어 있느냐다. FCC의 octahedral site(팔면체 틈새)는 둘러싼 원자 6개가 모두 같은 거리에 있어서 큰 자리 하나로 모여 있다(r/R ≈ 0.414). BCC는 빈 공간 총량은 많아도 작은 자리 여러 개로 쪼개져 있다. octahedral site는 한 축 방향으로 원자 두 개가 바짝 붙어 있어 r/R ≈ 0.155밖에 안 되고, 가장 큰 tetrahedral site(사면체 틈새)도 r/R ≈ 0.291이다.
 
 <figure class="fig">
-<svg viewBox="0 0 520 240" style="width:min(520px,100%)" role="img" aria-label="FCC and BCC octahedral sites compared at the same scale, with the size of a carbon atom overlaid as a dashed circle">
+<svg viewBox="0 0 520 240" style="width:min(520px,100%)" role="img" aria-label="FCC octahedral site와 BCC octahedral site를 같은 배율로 비교. 탄소 원자 크기를 점선 원으로 겹쳐 그림">
 <g fill="currentColor" opacity="0.45">
 <circle cx="87.6" cy="110" r="30"/><circle cx="172.4" cy="110" r="30"/><circle cx="130" cy="67.6" r="30"/><circle cx="130" cy="152.4" r="30"/>
 </g>
@@ -356,19 +359,19 @@ The reason is how the empty space is divided up. In FCC, the six atoms around an
 <circle cx="390" cy="110" r="4.7" fill="var(--accent)"/>
 <circle cx="390" cy="110" r="18" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3"/>
 <text x="390" y="208" font-size="12" text-anchor="middle" fill="currentColor">BCC octahedral site</text>
-<text x="390" y="225" font-size="12" text-anchor="middle" fill="currentColor">r/R = 0.155 (tetrahedral 0.291)</text>
+<text x="390" y="225" font-size="12" text-anchor="middle" fill="currentColor">r/R = 0.155 (tetrahedral은 0.291)</text>
 </svg>
-<figcaption>Sections drawn with the same Fe atomic radius R. The red circle is the largest atom that fits in the site, and the dashed circle is carbon (r/R about 0.6). Carbon does not fit in either one as is, so it settles in by pushing the surrounding Fe atoms apart. On the FCC side it has to push much less. The BCC section is the (1 −1 0) plane, with the atoms above and below a/2 apart and those on the left and right a/<math><msqrt><mn>2</mn></msqrt></math> apart.</figcaption>
+<figcaption>Fe 원자 반지름 R을 같은 크기로 맞춘 단면. 빨간 원이 틈새에 들어갈 수 있는 가장 큰 원자, 점선 원이 탄소(r/R 약 0.6)다. 탄소는 어느 쪽에도 그냥은 안 들어가서 주변 Fe를 밀어내며 자리를 잡는다. FCC 쪽이 훨씬 덜 밀어내도 된다. BCC 단면은 위아래 원자가 a/2, 좌우 원자가 a/<math><msqrt><mn>2</mn></msqrt></math> 떨어진 (1 −1 0)면이다.</figcaption>
 </figure>
 
-Diffusion of carbon, on the other hand, is faster in α-Fe. The less densely packed structure leaves open paths between interstitial sites. So FCC wins on solid solubility and BCC wins on diffusion.
+반대로 탄소의 diffusion은 α-Fe에서 더 빠르다. 덜 빽빽한 구조라 interstitial site 사이를 건너가는 길이 열려 있기 때문이다. solid solubility는 FCC가, diffusion은 BCC가 유리한 셈이다.
 
-## One metal, iron, shows both structures
+## 철의 상변태
 
-Pure iron changes structure with temperature. Below 912 ℃ it is BCC α-Fe (ferrite), from 912 to 1394 ℃ it is FCC γ-Fe (austenite), and from 1394 ℃ up to the melting point of 1538 ℃ it is BCC again as δ-Fe (δ-ferrite). Adding carbon shifts these boundary temperatures, and the map of those shifts is the Fe-Fe₃C phase diagram.
+순철은 온도에 따라 구조가 바뀐다. 912 ℃ 아래는 BCC인 α-Fe(ferrite), 912~1394 ℃는 FCC인 γ-Fe(austenite), 1394 ℃부터 melting point 1538 ℃까지는 다시 BCC인 δ-Fe(δ-ferrite)다. 탄소가 들어가면 이 경계 온도가 바뀌고, 그 지도가 Fe-Fe₃C phase diagram(상태도)이다.
 
 <figure class="fig">
-<svg viewBox="0 0 580 420" style="width:min(580px,100%)" role="img" aria-label="Simplified Fe-Fe3C phase diagram. Horizontal axis: carbon from 0 to 4.5 wt%. Vertical axis: 600 to 1600 degrees">
+<svg viewBox="0 0 580 420" style="width:min(580px,100%)" role="img" aria-label="Fe-Fe3C 상태도 단순화. 가로축 탄소 0에서 4.5 wt%, 세로축 600에서 1600도">
 <g stroke="currentColor" stroke-width="1.2" fill="none">
 <path d="M60 20V380H540"/>
 <path d="M166.7 380v5M273.3 380v5M380 380v5M486.7 380v5M55 334.3h5M55 267.7h5M55 183.1h5M55 94.2h5M55 42.3h5"/>
@@ -377,7 +380,7 @@ Pure iron changes structure with temperature. Below 912 ℃ it is BCC α-Fe (fer
 <text x="60" y="398" text-anchor="middle">0</text><text x="166.7" y="398" text-anchor="middle">1</text><text x="273.3" y="398" text-anchor="middle">2</text><text x="380" y="398" text-anchor="middle">3</text><text x="486.7" y="398" text-anchor="middle">4</text>
 <text x="300" y="415" text-anchor="middle">C (wt%)</text>
 <text x="52" y="338" text-anchor="end">727</text><text x="52" y="271" text-anchor="end">912</text><text x="52" y="187" text-anchor="end">1147</text><text x="52" y="98" text-anchor="end">1394</text><text x="52" y="46" text-anchor="end">1538</text>
-<text x="12" y="200" transform="rotate(-90 12 200)" text-anchor="middle">Temperature (℃)</text>
+<text x="12" y="200" transform="rotate(-90 12 200)" text-anchor="middle">온도 (℃)</text>
 </g>
 <g stroke="currentColor" stroke-width="1.5" fill="none">
 <path d="M60 42.3L116.5 57.8L518.7 183.1L540 176"/>
@@ -407,15 +410,15 @@ Pure iron changes structure with temperature. Below 912 ℃ it is BCC α-Fe (fer
 <text x="292" y="200">2.14%</text>
 <text x="514" y="200" text-anchor="end">4.3%</text>
 </g>
-<text x="538" y="230" font-size="10" text-anchor="end" fill="currentColor">continues to Fe₃C (6.7%) →</text>
+<text x="538" y="230" font-size="10" text-anchor="end" fill="currentColor">Fe₃C(6.7%)까지 이어짐 →</text>
 </svg>
-<figcaption>A simplified Fe-Fe₃C phase diagram covering only 0 to 4.5 wt% C. The red dots are the eutectoid point (0.76%, 727 ℃), the maximum solubility in γ (2.14%, 1147 ℃), and the eutectic point (4.3%, 1147 ℃). The red dashed line is the 0.76% carbon steel cooled in the figure below.</figcaption>
+<figcaption>Fe-Fe₃C phase diagram을 0~4.5 wt% C 구간만 단순화해 그렸다. 빨간 점은 eutectoid point(0.76%, 727 ℃), γ의 최대 solubility(2.14%, 1147 ℃), eutectic point(4.3%, 1147 ℃). 빨간 점선은 아래 그림에서 식히는 0.76% 탄소강이다.</figcaption>
 </figure>
 
-<span class="lv">Phase Transformations</span> Quenching makes use of this transformation and of the difference in solid solubility. Dissolve carbon in the austenite, and the result then depends on how you cool it.
+<span class="lv">상변태론</span> quenching(담금질)은 이 변태와 solid solubility 차이를 이용한다. austenite 상태에서 탄소를 녹여 놓은 뒤 어떻게 식히느냐에 따라 결과가 갈린다.
 
 <figure class="fig">
-<svg viewBox="0 0 560 230" style="width:min(560px,100%)" role="img" aria-label="Schematic: austenite becomes pearlite on slow cooling and martensite on quenching">
+<svg viewBox="0 0 560 230" style="width:min(560px,100%)" role="img" aria-label="austenite에서 서냉하면 pearlite, 급랭하면 martensite가 되는 모식도">
 <g fill="none" stroke="currentColor" stroke-width="1.5">
 <rect x="10" y="75" width="160" height="80" rx="6"/>
 <rect x="370" y="10" width="180" height="90" rx="6"/>
@@ -431,94 +434,94 @@ Pure iron changes structure with temperature. Below 912 ℃ it is BCC α-Fe (fer
 <g font-size="12" fill="currentColor">
 <text x="20" y="100">austenite γ</text>
 <text x="20" y="118" font-size="11">FCC</text>
-<text x="20" y="136" font-size="11">C in solid solution</text>
+<text x="20" y="136" font-size="11">C가 고용된 상태</text>
 <text x="380" y="35">pearlite</text>
 <text x="380" y="55" font-size="11">ferrite α (BCC)</text>
 <text x="380" y="71" font-size="11">+ cementite Fe₃C</text>
-<text x="380" y="87" font-size="11">lamellar structure</text>
+<text x="380" y="87" font-size="11">층상 구조</text>
 <text x="380" y="155">martensite α′</text>
 <text x="380" y="175" font-size="11">BCT, c/a &gt; 1</text>
-<text x="380" y="191" font-size="11">trapped C stretches the</text>
-<text x="380" y="207" font-size="11">lattice along one axis</text>
+<text x="380" y="191" font-size="11">C가 갇혀 격자가</text>
+<text x="380" y="207" font-size="11">한 축으로 늘어남</text>
 </g>
 <g font-size="11" fill="currentColor">
-<text x="250" y="38" text-anchor="middle">slow cooling</text>
-<text x="250" y="53" text-anchor="middle">C escapes by diffusion</text>
-<text x="250" y="192" text-anchor="middle">quenching</text>
-<text x="250" y="207" text-anchor="middle">diffusionless, C cannot escape</text>
+<text x="250" y="38" text-anchor="middle">slow cooling (서냉)</text>
+<text x="250" y="53" text-anchor="middle">C가 diffusion으로 빠져나감</text>
+<text x="250" y="192" text-anchor="middle">quenching (급랭)</text>
+<text x="250" y="207" text-anchor="middle">diffusionless, C가 못 빠져나감</text>
 </g>
 </svg>
-<figcaption>Two paths for cooling a 0.76% carbon steel from the austenite range. The red dots are carbon. The vertical stripes in pearlite stand for alternating layers of ferrite (navy) and cementite (red).</figcaption>
+<figcaption>0.76% 탄소강을 austenite 구간에서 식히는 두 경로. 빨간 점은 탄소. pearlite의 세로줄은 ferrite(남색)와 cementite(빨강)가 번갈아 쌓인 층을 뜻한다.</figcaption>
 </figure>
 
-- **Slow cooling.** Below 727 ℃ austenite turns into ferrite, but ferrite can dissolve only 0.02 wt% carbon. The leftover carbon gathers by diffusion into cementite (Fe₃C), and the result is pearlite, with ferrite and cementite stacked in layers.
-- **Quenching.** The carbon has no time to diffuse. The lattice, on its way from FCC to BCC, locks up with the carbon still inside as BCT (body-centered tetragonal), stretched along one axis. That is martensite. The distorted lattice blocks dislocation motion, so it is very hard and brittle. It is therefore usually tempered to bring back some of its toughness.
+- **slow cooling.** 727 ℃ 아래에서 austenite가 ferrite로 바뀌는데, ferrite는 탄소를 0.02 wt%밖에 못 녹인다. 남는 탄소는 diffusion으로 모여 cementite(Fe₃C)가 되고, ferrite와 cementite가 층층이 쌓인 pearlite가 된다.
+- **quenching.** 탄소가 diffusion할 시간이 없다. FCC에서 BCC로 바뀌려던 격자가 탄소를 품은 채 한 축으로 늘어난 BCT(body-centered tetragonal)로 굳는다. 이게 martensite다. 뒤틀린 격자가 dislocation 이동을 막아서 아주 단단하고 잘 깨진다. 그래서 보통 tempering(뜨임)으로 인성을 일부 되살린다.
 
-## Adding HCP confirms it
+## HCP와 비교
 
-HCP (hexagonal close-packed) has the same APF as FCC, 0.74, and the same coordination number, 12. The only difference is whether the close-packed planes stack as ABAB or as ABCABC (FCC).
+HCP(hexagonal close-packed)는 APF가 FCC와 같은 0.74이고 coordination number도 12다. close-packed plane을 ABAB로 쌓느냐, ABCABC로 쌓느냐(FCC)만 다르다.
 
-Yet HCP metals such as Mg do not stretch well at room temperature. Their only close-packed plane is the basal plane (0001), in a single orientation, so the only easy slip systems are the 3 directions on that plane. The APF is the same, but the ductility is different. This confirms the order of reasoning set out above.
+그런데 Mg 같은 HCP 금속은 상온에서 잘 늘어나지 않는다. close-packed plane이 basal plane (0001) 한 방향뿐이라, 쉽게 움직이는 slip system이 그 면 위의 방향 3개밖에 없다. 그중 서로 독립인 것은 2개다. 다결정이 grain 경계에서 틈 없이 고르게 변형하려면 독립 slip system이 5개 필요하다(von Mises 조건). basal slip만으로는 이 조건을 못 채운다. APF가 같아도 ductility는 다르다. 앞에서 세운 판단 순서가 맞다는 확인이 된다.
 
-## Three common misconceptions
+## 흔한 오해
 
-**"A higher APF means better ductility."** FCC and HCP have the same APF but different ductility. Judge ductility by the close-packed plane and the slip systems that move easily.
+**"APF가 높으면 잘 늘어난다."** FCC와 HCP는 APF가 같은데 ductility가 다르다. ductility는 close-packed plane과 쉽게 움직이는 slip system으로 판단한다.
 
-**"BCC has more slip systems, so it bends more easily."** Even with many of them, each one is hard to activate because the screw dislocation core is non-planar, and that difficulty is sensitive to temperature. That is where the DBTT comes from.
+**"BCC는 slip system이 많으니 더 잘 휜다."** 개수가 많아도 screw dislocation core가 non-planar라 각각이 움직이기 어렵고, 그 어려움이 온도에 민감하다. 그래서 DBTT가 생긴다.
 
-<span class="lv">Semiconductor Processing</span> **"The thermal oxidation rate of Si is set by planar density."** Only half right. In the Deal-Grove model, the oxidation rate splits into two terms.
+<span class="lv">반도체공정</span> **"Si 열산화 속도는 면밀도로 정해진다."** 절반만 맞다. Deal-Grove model에서 산화 속도는 두 항으로 나뉜다.
 
-| Term | What sets it | Dependence on orientation |
+| 항 | 무엇이 정하나 | 면방위 의존성 |
 |---|---|---|
-| linear rate constant B/A | The reaction at the Si/SiO₂ interface | Yes. B/A(111) ≈ 1.68 × B/A(100) |
-| parabolic rate constant B | Diffusion of the oxidant through the oxide already formed (amorphous) | Almost none at high temperature and for thick oxides |
+| linear rate constant B/A | Si/SiO₂ 계면에서 일어나는 반응 | 있음. B/A(111) ≈ 1.68 × B/A(100) |
+| parabolic rate constant B | 이미 생긴 산화막(비정질) 속 산화제 diffusion | 고온·두꺼운 산화막에서는 거의 없음 |
 
-The mainstream explanation is that the interface reaction runs faster when there are more Si atoms at the interface, that is, more reaction sites ([Deal-Grove model summary](https://www.iue.tuwien.ac.at/phd/hollauer/node16.html)). But the number of Si atoms per plane works out to (110) 9.6 × 10¹⁴ cm⁻² > (111) 7.8 × 10¹⁴ > (100) 6.8 × 10¹⁴. The actual oxidation rate in the thick regime is (111) > (110) > (100), which does not match the density order. So it is explained with modified models that add oxide stress to planar density ([the Irene and Massoud line of work](https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/abs/thermal-xidation-of-silicon-in-dry-oxygen-the-role-of-crystallographic-orientation/46DF0DAC960195974CC53DE7F06FD85C)).
+계면 반응 속도는 계면의 Si 원자 밀도, 즉 반응 자리 수가 많을수록 빠르다는 설명이 주류다([Deal-Grove model 정리](https://www.iue.tuwien.ac.at/phd/hollauer/node16.html)). 그런데 Si의 면당 원자 수를 계산하면 (110) 9.6 × 10¹⁴ cm⁻² > (111) 7.8 × 10¹⁴ > (100) 6.8 × 10¹⁴ 순서다. linear 항과 parabolic 항이 함께 작용하는 중간 두께 영역에서 보고되는 산화 속도는 (111) > (110) > (100)이라 밀도 순서와 어긋난다. 그래서 면밀도에 산화막 응력을 더한 수정 모델로 설명한다([Irene·Massoud 계열](https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/abs/thermal-xidation-of-silicon-in-dry-oxygen-the-role-of-crystallographic-orientation/46DF0DAC960195974CC53DE7F06FD85C)).
 
-A crossover has also been reported, where (110) is faster than (111) in the thin initial regime and the order flips as the oxide thickens. Whether this crossover appears depends on the temperature and the oxidant. Planar density is the starting point; explaining the order also takes stress and process conditions.
+얇은 초기 영역에서는 (110)이 (111)보다 빠르다가 두꺼워지면 순서가 뒤집히는 crossover도 보고돼 있다. 이 교차는 온도와 산화제에 따라 나타나기도 하고 안 나타나기도 한다. 면밀도는 출발점이고, 응력과 공정 조건까지 봐야 순서가 설명된다.
 
-## In semiconductors
+## 반도체에서는
 
-Semiconductor crystals such as Si raise different questions from metals. Interconnect and packaging metals use the order of reasoning above as is.
+Si 같은 반도체 결정은 금속과 다른 질문을 던진다. 배선·패키징 금속은 위의 판단 순서를 그대로 쓴다.
 
-| Perspective | Semiconductor crystals (Si, etc.) | Interconnect and packaging metals (Cu, W, etc.) |
+| 관점 | 반도체 결정 (Si 등) | 배선·패키징 금속 (Cu, W 등) |
 |---|---|---|
-| First question | Which plane or direction suits the process | How much does it deform and diffuse |
-| Concepts used | crystal orientation, bond directionality, lattice parameter | slip system, diffusion, solid solubility |
-| slip | A defect to eliminate | plastic deformation that absorbs stress |
+| 먼저 묻는 것 | 어느 면·방향이 공정에 유리한가 | 얼마나 변형되고 diffusion하는가 |
+| 쓰는 개념 | crystal orientation, 결합 방향성, lattice parameter | slip system, diffusion, solid solubility |
+| slip | 없애야 할 defect | 응력을 받아 주는 plastic deformation |
 
-**The structure of Si.** Si has the diamond cubic structure: an FCC lattice with two atoms, at (0,0,0) and (¼,¼,¼), on each lattice point.
+**Si의 구조.** Si는 diamond cubic 구조다. FCC lattice의 격자점마다 원자 두 개((0,0,0)과 (¼,¼,¼))를 놓은 모양이다.
 
-| Item | Value |
+| 항목 | 값 |
 |---|---|
 | lattice parameter | 5.431 Å |
-| coordination number | 4 (sp³ tetrahedral bonds) |
+| coordination number | 4 (sp³ 정사면체 결합) |
 | APF | ≈ 0.34 |
 
-The bonds point only in tetrahedral directions, so each atom has just 4 neighbors and the empty space is correspondingly large. Even on the same FCC lattice, how the atoms are placed changes the empty space a great deal.
+결합이 정사면체 방향으로만 뻗어서 이웃이 4개뿐이고, 그만큼 빈 공간이 크다. 같은 FCC lattice라도 원자를 어떻게 놓느냐에 따라 빈 공간이 크게 달라진다.
 
-<span class="lv">Semiconductor Devices</span> **Properties that depend on direction.**
+<span class="lv">반도체소자</span> **방향에 따라 다른 성질.**
 
-| Property | Dependence on direction or plane | Where it matters in processing |
+| 성질 | 방향·면 의존성 | 공정에서 쓰는 곳 |
 |---|---|---|
-| Young's modulus | ⟨100⟩ about 130 GPa, ⟨111⟩ about 187 GPa | Wafer and package stress analysis has to include direction |
-| interface trap density (D_it) | Reported lower on (100) than on (111) | One reason MOSFETs use (100) wafers |
-| Thermal oxidation rate | Faster on (111) than on (100) | See misconception 3 above |
+| Young's modulus(영률) | ⟨100⟩ 약 130 GPa, ⟨111⟩ 약 187 GPa | 웨이퍼·패키지 응력 해석에 방향을 넣어야 함 |
+| interface trap density(D_it) | (100)이 (111)보다 낮다는 보고 | MOSFET에 (100) 웨이퍼를 쓰는 이유 중 하나 |
+| 열산화 속도 | (111)이 (100)보다 빠름 | 위의 오해 3 참고 |
 
-<span class="lv">Semiconductor Processing</span> **Slip is a defect.** Si also slips on {111}⟨110⟩ at high temperature.
+<span class="lv">반도체공정</span> **slip은 defect.** Si도 고온에서는 {111}⟨110⟩ slip이 일어난다.
 
-- In a metal this is ductility, but in a wafer, slip dislocations caused by thermal stress lead to warpage and leakage and lower the yield.
-- The larger the wafer, the larger the thermal stress and the stress from its own weight, and the more easily slip occurs.
+- 금속에서는 이게 ductility지만, 웨이퍼에서는 thermal stress로 생긴 slip dislocation이 휨(warpage)과 leakage의 원인이 되어 수율을 떨어뜨린다.
+- 웨이퍼가 커질수록 thermal stress와 자중 응력이 커져 slip이 더 잘 생긴다.
 
-<span class="lv">Semiconductor Processing</span> **Lattice mismatch.** Stacking different crystals creates strain in proportion to the difference in lattice parameter.
+<span class="lv">반도체공정</span> **lattice mismatch(격자 불일치).** 서로 다른 결정을 쌓으면 lattice parameter 차이만큼 strain이 생긴다.
 
-- Ge has a lattice parameter about 4% larger than Si. When SiGe is grown on Si, misfit dislocations form at the interface as soon as the layer passes the critical thickness.
-- The same strain is sometimes applied on purpose to raise carrier mobility (strain engineering).
+- Ge는 Si보다 lattice parameter가 약 4% 크다. SiGe를 Si 위에 올리면 critical thickness(임계 두께)를 넘는 순간 계면에 misfit dislocation이 생긴다.
+- 같은 strain을 일부러 걸어 carrier mobility를 높이기도 한다(strain engineering).
 
-<span class="lv">Electronic Packaging</span> **Where metal meets Si.** Cu and Si have very different CTEs (coefficient of thermal expansion).
+<span class="lv">전자패키징</span> **금속과 Si가 만나는 계면.** Cu와 Si는 CTE(coefficient of thermal expansion, 열팽창계수)가 크게 다르다.
 
 <figure class="fig">
-<svg viewBox="0 0 520 250" style="width:min(520px,100%)" role="img" aria-label="TSV cross-section comparing room temperature with after heating. Cu expands more than Si, bulges out at the top, and stresses the interface">
+<svg viewBox="0 0 520 250" style="width:min(520px,100%)" role="img" aria-label="TSV 단면. 실온과 가열 후를 비교해 Cu가 Si보다 더 팽창해 위로 튀어나오고 계면에 응력이 생김">
 <rect x="30" y="60" width="200" height="140" fill="currentColor" opacity="0.12"/>
 <rect x="110" y="60" width="40" height="140" fill="var(--accent)" opacity="0.75"/>
 <rect x="290" y="60" width="200" height="140" fill="currentColor" opacity="0.12"/>
@@ -529,80 +532,83 @@ The bonds point only in tetrahedral directions, so each atom has just 4 neighbor
 <path d="M390 42V30M386 34L390 30L394 34"/>
 </g>
 <g font-size="12" fill="currentColor">
-<text x="130" y="35" text-anchor="middle">Room temperature</text>
-<text x="390" y="14" text-anchor="middle">After heating (ΔT)</text>
+<text x="130" y="35" text-anchor="middle">실온</text>
+<text x="390" y="14" text-anchor="middle">가열 후 (ΔT)</text>
 <text x="60" y="135">Si</text><text x="130" y="135" text-anchor="middle" fill="#fff">Cu</text>
 <text x="320" y="135">Si</text><text x="390" y="135" text-anchor="middle" fill="#fff">Cu</text>
 <text x="420" y="38" font-size="11">Cu protrusion</text>
-<text x="300" y="222" font-size="11">Cu compressed, Si in tension</text>
+<text x="300" y="222" font-size="11">Cu: 압축</text>
+<text x="300" y="238" font-size="11">Si: 반경 방향 압축, 원주 방향 인장</text>
 </g>
 <g font-size="11" fill="currentColor">
 <text x="30" y="222">α_Cu ≈ 17 ppm/K</text>
 <text x="30" y="238">α_Si ≈ 2.6 ppm/K</text>
 </g>
 </svg>
-<figcaption>Schematic cross-section of a TSV. On heating, Cu tries to expand much more than Si, but the surrounding Si holds it back, so stress builds at the interface and the Cu is pushed out at the top (Cu protrusion). The deformation is exaggerated for clarity.</figcaption>
+<figcaption>TSV 단면 모식도. 가열하면 Cu가 Si보다 훨씬 많이 늘어나려 하지만 주변 Si에 막혀 계면에 응력이 생기고, 위쪽으로 밀려 나온다(Cu protrusion). 변형량은 보기 쉽게 과장했다.</figcaption>
 </figure>
 
-| Item | Value |
+| 항목 | 값 |
 |---|---|
-| Cu CTE | About 17 ppm/K |
-| Si CTE | About 2.6 ppm/K |
-| Strain mismatch between the two at ΔT = 200 K | (17 − 2.6) × 10⁻⁶ × 200 ≈ 0.29% |
+| Cu CTE | 약 17 ppm/K |
+| Si CTE | 약 2.6 ppm/K |
+| ΔT = 200 K일 때 두 재료의 변형 차 | (17 − 2.6) × 10⁻⁶ × 200 ≈ 0.29% |
 
-- Every rise and fall in temperature adds thermal stress at the interface, which can lead to delamination or Si cracks.
-- This difference is the main input to package thermal analysis.
-- How much of that stress the FCC Cu takes up through plastic deformation brings us back to the order of reasoning for metals above.
+- 온도가 오르내릴 때마다 계면에 thermal stress가 쌓이고, delamination(박리)이나 Si crack으로 이어질 수 있다.
+- 패키지 thermal 해석에서 이 차이가 주된 입력이다.
+- 이때 FCC인 Cu가 plastic deformation으로 응력을 얼마나 받아 주느냐는 앞의 금속 쪽 판단 순서로 돌아온다.
 
-## In my project
+## 내 프로젝트에서
 
-In [TGV copper filling](/projects/tgv-copper-filling) I laid a Ni seed layer on glass and plated Cu on top of it. Ni and Cu are both FCC, with lattice parameters of 3.523 Å and 3.615 Å. The lattice mismatch is (3.615 − 3.523) ÷ 3.523 ≈ 2.6%, smaller than for Ge on Si (about 4%). I used this figure as the basis for expecting the interface between the two layers to be stable.
+[TGV 구리 충전](/projects/tgv-copper-filling)에서 유리 위에 Ni seed 층을 깔고 그 위에 Cu를 도금했다. Ni와 Cu는 둘 다 FCC이고 lattice parameter는 3.523 Å과 3.615 Å이다. lattice mismatch는 (3.615 − 3.523) ÷ 3.523 ≈ 2.6%로, Si 위에 Ge를 올릴 때(약 4.2%)보다 작다.
 
-## Check yourself
+다만 이 수치는 계면 안정성의 근거로는 약하다. lattice mismatch는 한 결정이 다른 결정의 격자를 이어받는 epitaxial 성장이나 coherent 계면에서 의미가 크다. 유리 위 무전해 Ni seed는 다결정이고, 무전해 Ni는 보통 P가 섞인 Ni-P라 결정성도 조건에 따라 달라진다. Cu와 Ni는 모든 조성에서 고용되는 isomorphous 계라 고온에서는 서로 확산해 섞이므로, 계면이 "안정하다"는 말의 뜻도 모호해진다. 실제로 계면을 판단한 근거는 박리 여부였다. 초음파 출력 10~30 %에서는 seed 박리가 없었고, 40 %부터 도금층이 벗겨졌다.
 
-These are questions people often get wrong. Think of your answer first, then open it.
+## 스스로 확인
+
+자주 헷갈리는 질문들이다. 답을 먼저 떠올린 뒤 펼쳐 본다.
 
 <details>
-<summary>1. FCC and HCP have the same APF, 0.74. Do they have the same ductility, then?</summary>
-<p>No. Both have a close-packed plane, but FCC has {111} in four orientations, giving 12 slip systems, while HCP has only the basal plane, giving 3 easy slip systems at room temperature. Judge ductility by the slip systems that move easily.</p>
+<summary>1. FCC와 HCP는 APF가 0.74로 같다. 그럼 ductility도 같은가?</summary>
+<p>아니다. 둘 다 close-packed plane이 있지만 FCC는 {111}이 네 방향으로 있어 slip system이 12개고, HCP는 basal plane 하나뿐이라 상온에서 쉬운 slip system이 3개다. ductility는 쉽게 움직이는 slip system으로 판단한다.</p>
 </details>
 
 <details>
-<summary>2. BCC has 48 slip systems, more than FCC (12). Does it stretch better, then?</summary>
-<p>No. There are many of them, but the screw dislocation core is non-planar, spread toward three {110} planes, so it is hard to move. It relies on thermal activation, so it gets sharply harder at low temperature. That is where the DBTT comes from.</p>
+<summary>2. BCC는 slip system이 48개로 FCC(12개)보다 많다. 그럼 더 잘 늘어나는가?</summary>
+<p>아니다. 개수는 많아도 screw dislocation core가 {110} 세 면 쪽으로 퍼진 non-planar 구조라 움직이기 어렵고, thermal activation에 기대기 때문에 저온에서 급격히 어려워진다. 그래서 DBTT가 생긴다.</p>
 </details>
 
 <details>
-<summary>3. The main slip systems of FCC and BCC have the same d/b. Why is the Peierls stress different?</summary>
-<p>The Peierls-Nabarro formula assumes the dislocation core lies flat on one plane. FCC fits this assumption, and splitting into partials shortens b, making d/b even larger. In a BCC screw dislocation the core spreads in three dimensions, which the formula cannot capture.</p>
+<summary>3. 주 slip system의 d/b가 FCC와 BCC에서 같다. 그런데 왜 Peierls stress가 다른가?</summary>
+<p>Peierls-Nabarro 식은 dislocation core를 한 면 위의 납작한 모양으로 가정한다. FCC는 이 가정에 맞고, partial로 갈라지면 b가 짧아져 d/b가 더 커진다. BCC screw dislocation은 core가 입체적으로 퍼져 있어 식이 그 차이를 담지 못한다.</p>
 </details>
 
 <details>
-<summary>4. BCC has a lower APF and so more empty space. Does it dissolve more carbon, then?</summary>
-<p>The opposite. Its empty space is broken into many small sites, and even the largest, the tetrahedral site, has r/R ≈ 0.291. FCC has a single large octahedral site with r/R ≈ 0.414. That is why γ-Fe (about 2.1 wt%) dissolves far more than α-Fe (about 0.02 wt%).</p>
+<summary>4. BCC가 APF가 낮아 빈 공간이 더 많다. 그럼 탄소도 더 많이 녹는가?</summary>
+<p>반대다. 빈 공간이 작은 자리 여러 개로 쪼개져 있어 가장 큰 tetrahedral site도 r/R ≈ 0.291이다. FCC는 octahedral site 하나가 r/R ≈ 0.414로 크다. 그래서 γ-Fe(약 2.1 wt%)가 α-Fe(약 0.02 wt%)보다 훨씬 많이 녹인다.</p>
 </details>
 
 <details>
-<summary>5. Does carbon also diffuse faster in γ-Fe, where more of it dissolves?</summary>
-<p>No. Carbon diffuses faster in the less densely packed α-Fe. Solid solubility and diffusion are separate questions.</p>
+<summary>5. 탄소가 더 많이 녹는 γ-Fe에서 탄소 diffusion도 더 빠른가?</summary>
+<p>아니다. 탄소 diffusion은 덜 빽빽한 α-Fe에서 더 빠르다. solid solubility와 diffusion은 다른 질문이다.</p>
 </details>
 
 <details>
-<summary>6. Is martensite BCC?</summary>
-<p>Strictly, it is BCT. With the carbon unable to escape, the lattice stretches along one axis on its way from FCC to BCC, so c/a is greater than 1. The less carbon, the closer c/a gets to 1, and the more it resembles BCC.</p>
+<summary>6. martensite는 BCC인가?</summary>
+<p>정확히는 BCT다. 탄소가 빠져나가지 못한 채 FCC에서 BCC로 바뀌려다 한 축으로 늘어나서 c/a가 1보다 크다. 탄소가 적을수록 c/a가 1에 가까워져 BCC와 비슷해진다.</p>
 </details>
 
 <details>
-<summary>7. When pure iron is heated and changes from BCC to FCC at 912 ℃, does its volume increase?</summary>
-<p>It decreases. FCC has the higher APF, so the same number of atoms takes up less volume. It is a rare case where the volume drops suddenly during heating.</p>
+<summary>7. 순철을 가열해 912 ℃에서 BCC가 FCC로 바뀌면 부피는 늘어나는가?</summary>
+<p>줄어든다. FCC가 APF가 더 높아 같은 원자 수가 더 작은 부피를 차지한다. 가열하는데 부피가 순간적으로 줄어드는 드문 경우다.</p>
 </details>
 
 <details>
-<summary>8. Si has an FCC lattice. Does it stretch like Cu?</summary>
-<p>No. The lattice is FCC, but the atomic arrangement is diamond cubic and the bonds are directional covalent bonds. At room temperature dislocations can barely move, so it breaks. On the same FCC lattice, a different bond type and basis give different properties.</p>
+<summary>8. Si는 FCC lattice인데 Cu처럼 늘어나는가?</summary>
+<p>아니다. lattice가 FCC여도 원자 배치는 diamond cubic이고 결합이 방향성 있는 공유결합이다. 상온에서는 dislocation이 거의 움직이지 못해 깨진다. 같은 FCC lattice라도 결합과 basis가 다르면 성질이 다르다.</p>
 </details>
 
 <details>
-<summary>9. Is (111) the fastest to oxidize thermally in Si because it has the highest planar density?</summary>
-<p>No. Per plane, Si has the most atoms on (110), with (111) second. The starting point is that the interface reaction is faster at higher atomic density, but explaining the thick-regime order (111) &gt; (110) &gt; (100) also takes oxide stress. At high temperature, once the oxide is thick, diffusion sets the rate and the orientation difference almost disappears.</p>
+<summary>9. Si에서 (111)이 열산화가 가장 빠른 건 면밀도가 가장 높아서인가?</summary>
+<p>아니다. Si의 면당 원자 수는 (110)이 가장 많고 (111)이 그다음이다. 계면 반응은 원자 밀도가 높을수록 빠르다는 게 출발점이지만, 중간 두께 영역(linear 항과 parabolic 항이 섞인 구간)의 순서 (111) &gt; (110) &gt; (100)은 산화막 응력까지 넣어야 설명된다. 그보다 훨씬 두꺼워져 parabolic 항(B)이 속도를 정하면 diffusion이 지배해서 면방위 차이가 거의 사라진다. 두 구간을 나눠서 봐야 한다.</p>
 </details>

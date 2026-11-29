@@ -139,7 +139,7 @@ function read(kind: Kind, file: string): Entry {
   }
   return {
     ...ko,
-    slug: path.basename(file, ".md"),
+    slug: data.slug ?? path.basename(file, ".md"), // frontmatter slug lets the file name differ from the URL
     kind,
     date,
     keyword: data.keyword,
