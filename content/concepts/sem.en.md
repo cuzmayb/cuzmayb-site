@@ -43,10 +43,6 @@ Its depth of focus is also large, so rough surfaces look three-dimensional.
 - **Non-conducting samples charge up.** The image smears or flares bright. The fix is a thin coat of gold, platinum or carbon, or a lower accelerating voltage.
 - **It only sees the surface.** To see inside you have to cut a cross-section. The instrument that sends electrons **through** a thin sample to see inside is the transmission electron microscope (TEM).
 
-## In my project
-
-I have used an SEM in training, but not in a project. In [TGV copper filling](/en/projects/tgv-copper-filling) I only looked at cross-sections under an optical microscope at 70×. So I could not check small voids or grain sizes that an optical microscope cannot resolve. A cross-section under an SEM would have filled that gap.
-
 ## In semiconductors
 
 In a fab, SEM is used in two ways. One is the CD-SEM, which measures pattern linewidths looking straight down, usually at a low accelerating voltage of 1 kV or less to limit resist damage and charging. The other is cross-sectional SEM: the sample is cut to check whether copper has filled a through via with no gaps, and whether a bump or bonding interface has voids. Voids smaller than the resolution limit of an optical microscope (about 200 nm) show up when viewed this way. This is the gap left in [TGV copper filling](/en/projects/tgv-copper-filling), where I looked at cross-sections under an optical microscope only. Finding bonding-layer voids without cutting is a separate question, which I looked at in [HBM void inspection](/en/projects/hbm-void-thermal).
