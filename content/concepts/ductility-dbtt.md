@@ -1,6 +1,7 @@
 ---
 title: 연성과 DBTT
 date: 2026-11-28
+hidden: true
 group: 기계적 성질
 summary: 연성은 끊어지기 전까지 얼마나 소성 변형하느냐를 재는 값이다. BCC 금속은 온도가 내려가면 연성 파괴에서 취성 파괴로 넘어가고, 그 경계 온도가 DBTT다.
 tags:

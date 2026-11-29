@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 // Concept notes, filed by topic. Each is one short page: what it is, the numbers, why, and where it shows up in my work.
 export default async function Concepts({ params }: P) {
   const lang = asLang((await params).lang);
-  const all = getAll("concepts");
+  const all = getAll("concepts").filter((e) => !e.hidden);
   const groups = [...new Set(all.map((e) => e.group ?? ""))];
   return (
     <div className="cc">

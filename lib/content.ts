@@ -36,6 +36,7 @@ export type Entry = Part & {
   date: string; // YYYY-MM-DD, used for sorting
   keyword?: string; // blog: project keyword
   group?: string; // concepts: the topic it is filed under, e.g. 결정 구조
+  hidden?: boolean; // concepts: page still builds (links keep working) but stays off the list
   cover?: string; // /images/... in public/
   coverSize?: [number, number]; // its pixel size, so the <img> holds its space before it loads
   sources: { label: string; href?: string }[]; // projects: papers, reports, code and data behind the numbers (same in every language)
@@ -143,6 +144,7 @@ function read(kind: Kind, file: string): Entry {
     date,
     keyword: data.keyword,
     group: data.group,
+    hidden: data.hidden === true,
     cover: data.cover,
     coverSize: data.cover ? webpSize(data.cover) : undefined,
     sources: data.sources ?? [],

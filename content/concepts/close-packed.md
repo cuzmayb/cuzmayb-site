@@ -1,6 +1,7 @@
 ---
 title: Close-packed plane과 direction
 date: 2026-11-28
+hidden: true
 group: 결정 구조
 summary: 밀러 지수로 방향과 면을 적고, linear density와 planar density를 계산해 구조마다 가장 빽빽한 면과 방향을 찾는다. 같은 계산으로 slip system과 Si 웨이퍼 면방위의 차이를 읽는다.
 tags:
