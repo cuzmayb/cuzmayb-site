@@ -52,10 +52,11 @@ export default async function RootLayout({ children, params }: { children: React
           </div>
         </footer>
         <Toaster />
-        {/* Google Analytics 4; page views on client navigation come from GA's history-change tracking. Described on /privacy. */}
+        {/* Google Analytics 4; page views on client navigation come from GA's history-change tracking. Described on /privacy.
+            Visiting any page with ?notrack stops GA in that browser (localStorage); ?track turns it back on. */}
         {site.gaId && <>
           <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} />
-          <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",${JSON.stringify(site.gaId)})` }} />
+          <script dangerouslySetInnerHTML={{ __html: `try{var q=location.search;if(/[?&]notrack\\b/.test(q))localStorage.setItem("notrack","1");if(/[?&]track\\b/.test(q))localStorage.removeItem("notrack");if(localStorage.getItem("notrack"))window["ga-disable-"+${JSON.stringify(site.gaId)}]=true}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",${JSON.stringify(site.gaId)})` }} />
         </>}
         </LangProvider>
       </body>
