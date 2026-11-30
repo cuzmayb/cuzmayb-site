@@ -36,7 +36,7 @@ export type Entry = Part & {
   date: string; // YYYY-MM-DD, used for sorting
   keyword?: string; // blog: project keyword
   group?: string; // concepts: the topic it is filed under, e.g. 결정 구조
-  hidden?: boolean; // concepts: page still builds (links keep working) but stays off the list
+  hidden?: boolean; // concepts, blog: page still builds (links keep working) but stays off the list
   cover?: string; // /images/... in public/
   coverSize?: [number, number]; // its pixel size, so the <img> holds its space before it loads
   sources: { label: string; href?: string }[]; // projects: papers, reports, code and data behind the numbers (same in every language)
@@ -171,7 +171,7 @@ export function getOne(kind: Kind, slug: string): Entry | undefined {
 // Other projects and posts sharing at least one tag, most shared first.
 export function related(e: Entry, n = 3): Entry[] {
   return [...getAll("projects"), ...getAll("blog")]
-    .filter((o) => !(o.kind === e.kind && o.slug === e.slug))
+    .filter((o) => !o.hidden && !(o.kind === e.kind && o.slug === e.slug))
     .map((o) => ({ o, k: o.tags.filter((t) => e.tags.includes(t)).length }))
     .filter((x) => x.k > 0)
     .sort((a, b) => b.k - a.k)

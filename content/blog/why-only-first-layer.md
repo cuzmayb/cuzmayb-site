@@ -1,6 +1,7 @@
 ---
 title: 구조함수는 왜 HBM의 첫 본딩층만 보여줄까
 date: 2026-11-18
+hidden: true
 view: 개인 공부
 keyword: Thermal
 summary: 신호에 정보가 없는 것과, 추정 방법이 정보를 못 꺼내는 것은 다르다. HBM 열 검출 연구에서 헷갈렸던 지점 정리.

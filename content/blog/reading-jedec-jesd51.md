@@ -1,6 +1,7 @@
 ---
 title: JEDEC 열 표준(JESD51)은 이렇게 읽는다
 date: 2026-11-29
+hidden: true
 view: 개인 공부
 keyword: Thermal
 summary: 데이터시트의 θJA 숫자 하나 뒤에는 표준 문서 세 개가 붙어 있다. 어느 보드에서, 어떤 공기 조건으로, 무슨 방법으로 쟀는지부터 본다.

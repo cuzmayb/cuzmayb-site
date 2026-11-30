@@ -11,7 +11,7 @@ import { dateTr, kw, LANG_TAG, T, tr } from "@/lib/i18n/t";
 export function PostArticle({ e, lang: cur }: { e: Entry; lang: Lang }) {
   const rel = related(e);
   // Blog only: the neighbouring posts by date, like the 이전 글 / 다음 글 pair on Naver and Tistory. getAll is newest first.
-  const list = e.kind === "blog" ? getAll("blog") : [];
+  const list = e.kind === "blog" ? getAll("blog").filter((o) => !o.hidden || o.slug === e.slug) : [];
   const at = list.findIndex((o) => o.slug === e.slug);
   const older = at >= 0 ? list[at + 1] : undefined;
   const newer = at > 0 ? list[at - 1] : undefined;

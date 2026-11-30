@@ -1,6 +1,7 @@
 ---
 title: ALD는 왜 깊은 TSV 바닥까지 덮을 수 있고, 어디서 그게 깨질까
 date: 2026-11-19
+hidden: true
 view: 개인 공부
 keyword: 박막 공정
 summary: ALD가 고종횡비 구조를 덮는 힘은 자기제한 반응에서 나오고, 그 전제가 무너지는 조건도 정해져 있다.

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default function Blog() {
   // The client list only needs list fields, in every language.
-  const posts: Post[] = getAll("blog").map((e) => ({
+  const posts: Post[] = getAll("blog").filter((e) => !e.hidden).map((e) => ({
     slug: e.slug, date: e.date, tags: e.l.ko.tags, keyword: e.keyword, view: e.view,
     t: Object.fromEntries((["ko", "en", "zh"] as const).map((l) => [l, { title: e.l[l].title, summary: e.l[l].summary, view: e.l[l].view ?? "", minutes: e.l[l].minutes, tags: e.l[l].tags }])) as Post["t"],
   }));
