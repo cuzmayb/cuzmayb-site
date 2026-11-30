@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "resume:pdf": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=4000 --user-data-dir=/tmp/cuzmayb-pdf --print-to-pdf=public/resume.pdf ${RESUME_URL:-http://localhost:3000}/en/resume && \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=4000 --user-data-dir=/tmp/cuzmayb-pdf --print-to-pdf=public/resume-ko.pdf ${RESUME_URL:-http://localhost:3000}/resume && \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=4000 --user-data-dir=/tmp/cuzmayb-pdf --print-to-pdf=public/resume-zh.pdf ${RESUME_URL:-http://localhost:3000}/zh/resume?pdf"
+    "resume:pdf": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=4000 --user-data-dir=/tmp/cuzmayb-pdf --print-to-pdf=public/resume.pdf ${RESUME_URL:-http://localhost:3000}/en/resume"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.3.1",

@@ -143,10 +143,8 @@ function KoResume() {
   );
 }
 
-export default async function Resume({ params }: P) {
-  const lang = asLang((await params).lang);
-  if (lang === "ko") return <KoResume />;
-  if (lang === "zh") return <ZhResume />;
+// English CV on every language path. KoResume and ZhResume are kept but not shown.
+export default function Resume() {
   return <EnResume />;
 }
 
@@ -190,7 +188,7 @@ function EnResume() {
         <h1 className="cve-name">{name}</h1>
         <p className="cve-contact">
           {site.linkedin && <><a href={site.linkedin}>LinkedIn</a> | </>}
-          <a href={site.github}>{bareUrl(site.github)}</a> | <a href={`mailto:${site.email}`}>{site.email}</a> | <a href="https://cuzmayb.com">cuzmayb.com</a>
+          <a href={site.github}>{bareUrl(site.github)}</a> | <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
         <p className="cve-target">{interest}</p>
       </header>

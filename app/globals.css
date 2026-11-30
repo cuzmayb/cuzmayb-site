@@ -845,40 +845,41 @@ html[data-pdf] .cv-zh, html[data-pdf] .cv-zh h1.page { font-family: var(--font-p
 .cv-print { display: none; }
 .cv-print a { color: inherit; text-decoration: none; }
 /* English CV: one-page US/UK layout, same on screen and paper (app/[lang]/resume/page.tsx, EnResume). */
-.cve { --serif: Georgia, "Times New Roman", serif; }
+.cve { --serif: "Times New Roman", Times, serif; font-family: var(--serif); }
 body:has(.cve) main { max-width: 860px; } /* wide enough that title and place share one line, as on paper */
 .cve-head { text-align: center; margin-bottom: 20px; }
 .cve-head .cv-pdf { margin: 0 0 18px; }
-.cve-name { font-family: var(--serif); font-size: 34px; font-weight: 700; line-height: 1.2; margin: 0; }
-.cve-contact { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
-.cve-contact a { color: var(--accent); }
-.cve-target { margin: 2px 0 0; font-size: 13.5px; font-style: italic; color: var(--muted); }
+.cve-name { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.2; margin: 0; }
+.cve-contact { margin: 4px 0 0; font-size: 14px; color: var(--fg); }
+.cve-contact a { color: var(--fg); }
+.cve-contact a[href*="linkedin"] { color: #0a66c2; }
+.cve-target { margin: 2px 0 0; font-size: 14px; color: var(--fg); }
 .cve-sec { margin: 0 0 22px; }
-.cve-sec h2 { font-family: var(--serif); font-size: 17px; font-weight: 700; text-transform: uppercase; color: var(--fg); margin: 0 0 8px; padding-bottom: 2px; border-bottom: 1px solid var(--fg); }
+.cve-sec h2 { font-family: var(--serif); font-size: 14px; font-weight: 700; text-transform: uppercase; color: var(--fg); margin: 0 0 8px; padding-bottom: 2px; border-bottom: 1px solid var(--fg); }
 .cve-sec > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .cve-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 16px; }
-.cve-row strong { font-family: var(--serif); font-size: 16.5px; font-weight: 700; }
-.cve-row > span { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cve-row strong { font-family: var(--serif); font-size: 14px; font-weight: 700; }
+.cve-row > span { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .cve-sub > span { font-style: italic; font-weight: 400; padding-right: 0.12em; } /* italic overhang would clip at the right edge */
 .cve-link strong { transition: color var(--d-color) var(--ease-out); }
 .cve-link:hover strong { color: var(--accent); }
 .cve-points { margin: 4px 0 0; padding-left: 20px; list-style: disc; }
-.cve-points li, .cve-skills li { font-size: 14.5px; line-height: 1.55; }
+.cve-points li, .cve-skills li { font-size: 14px; line-height: 1.55; }
 .cve-sec > .cve-skills { gap: 2px; }
 @media print {
   .cve { max-width: none; }
   .drawer { display: none !important; } /* the menu drawer would otherwise add a blank second page */
   .cve-head { margin-bottom: 2px; }
-  .cve-name { font-size: 21px; line-height: 1.1; }
-  .cve-contact, .cve-target { font-size: 10px; margin-top: 1px; }
+  .cve-name { font-size: 18pt; line-height: 1.1; }
+  .cve-contact, .cve-target { font-size: 10.5pt; margin-top: 1px; }
   .cve-sec { margin-bottom: 5px; }
-  .cve-sec h2 { font-size: 12px; margin-bottom: 4px; break-after: avoid; }
+  .cve-sec h2 { font-size: 10.5pt; margin-bottom: 4px; break-after: avoid; }
   .cve-sec > ul { gap: 4px; }
   .cve-entry { break-inside: avoid; }
-  .cve-row strong { font-size: 11px; }
-  .cve-row > span { font-size: 10px; }
+  .cve-row strong { font-size: 10.5pt; }
+  .cve-row > span { font-size: 10.5pt; }
   .cve-points { margin-top: 1px; padding-left: 14px; }
-  .cve-points li, .cve-skills li { font-size: 10px; line-height: 1.35; }
+  .cve-points li, .cve-skills li { font-size: 10.5pt; line-height: 1.15; }
 }
 .cv-personal { margin: 2px 0 0; font-size: 14px; color: var(--muted); } /* personal line on the Korean resume (military service) */
 @media print {
